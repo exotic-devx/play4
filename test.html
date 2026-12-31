@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>exotic-devx - PS4 preview</title>
+<style>
+  body{margin:0;background:#050507;color:#f5f5f7;font:14px/1.5 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;padding:28px}
+  h1{font-size:16px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+  p.note{color:#8e8a99;margin:0 0 24px;font-size:12px}
+  .grid{display:flex;flex-wrap:wrap;gap:22px}
+  figure.tv{margin:0}
+  figcaption{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b89fd6;margin-bottom:8px}
+  .scale{width:768px;height:432px;overflow:hidden;border-radius:14px;border:1px solid rgba(255,255,255,.08);box-shadow:0 12px 40px rgba(0,0,0,.6)}
+  .scale iframe{border:0;transform:scale(.4);transform-origin:0 0;display:block;background:#000}
+</style></head>
+<body>
+<h1>PS4 preview (static)</h1>
+<p class="note">Each frame is a 1920x1080 TV screen shown at 40 percent. Scripts are removed, so each frame shows a fixed example state. The jailbreak and loader logic do not run here.</p>
+<div class="grid">
+<figure class="tv"><figcaption>Home - supported console</figcaption>
+<div class="scale"><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; manifest=&quot;cache.appcache&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;exotic-devx&lt;/title&gt;
+&lt;style&gt;
+/* handwritten brand font shipped in fonts/ */
+@font-face{
+  font-family:&quot;OGYIGO&quot;;
+  src:url(&quot;fonts/OGYIGO.ttf&quot;) format(&quot;truetype&quot;);
+  font-display:swap;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:#000;
+  background-image:radial-gradient(ellipse 90% 55% at 50% 0%,rgba(168,85,247,.16),rgba(0,0,0,0) 70%);
+  color:#f5f5f7;
+  font:14px/1.5 &quot;census-variable&quot;,sans-serif;
+  font-variation-settings:&#x27;CAPH&#x27; 100;
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 0;
+}
+#w{
+  width:calc(100% - 32px);max-width:440px;
+  padding:28px 22px 22px;
+  background:#0b0b0e;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:28px;
+  box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 36px rgba(168,85,247,.14);
+  -webkit-animation:cardIn .45s ease-out both;
+  animation:cardIn .45s ease-out both;
+}
+
+.brand{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:#fff;margin:22px 0 0;
+}
+.brand::before{
+  content:&quot;&quot;;width:8px;height:8px;border-radius:50%;
+  background:#a855f7;box-shadow:0 0 10px rgba(168,85,247,.9);
+}
+
+.row{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  min-height:44px;padding:10px 14px;margin-bottom:8px;
+  background:#131317;border:1px solid rgba(255,255,255,.05);border-radius:14px;
+  -webkit-animation:rowIn .4s ease-out both;animation:rowIn .4s ease-out both;
+}
+.row:nth-of-type(2){-webkit-animation-delay:.06s;animation-delay:.06s}
+.row:nth-of-type(3){-webkit-animation-delay:.12s;animation-delay:.12s}
+.row:nth-of-type(4){-webkit-animation-delay:.18s;animation-delay:.18s}
+.row:nth-of-type(5){-webkit-animation-delay:.24s;animation-delay:.24s}
+.lbl{color:#8e8a99;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.val{font:13px/1.3 &quot;census-variable&quot;,sans-serif;font-variation-settings:&#x27;CAPH&#x27; 100;color:#e5e5ea;text-align:right;word-break:break-all}
+
+hr{
+  border:none;height:1px;margin:18px 0;
+  background:linear-gradient(90deg,rgba(168,85,247,0),rgba(168,85,247,.55),rgba(168,85,247,0));
+}
+
+/* handwritten brand word: system script faces, no external file needed */
+.hand{
+  font-family:&quot;OGYIGO&quot;,&quot;Segoe Script&quot;,&quot;Bradley Hand&quot;,cursive;
+  font-size:22px;font-weight:400;letter-spacing:0;text-transform:none;
+  color:#fff;text-shadow:0 0 10px rgba(255,255,255,.35);
+}
+
+/* status colours: declared after .val so they win */
+.ok{color:#fff}
+.warn{color:#c084fc}
+.err{color:#e9d5ff}
+.dim{color:#6f6b7a}
+
+#picker{margin:0 0 22px;display:none;-webkit-animation:rowIn .4s ease-out both;animation:rowIn .4s ease-out both}
+.ptitle{
+  font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:#8e8a99;margin-bottom:12px;text-align:center;
+}
+.btns{display:flex;gap:10px}
+.btn{
+  flex:1;height:52px;padding:0 16px;border-radius:999px;
+  border:1px solid transparent;
+  background:#fff;color:#000;
+  font:700 13px/1 &quot;census-variable&quot;,sans-serif;font-variation-settings:&#x27;CAPH&#x27; 100;
+  letter-spacing:.08em;text-transform:uppercase;text-align:center;cursor:pointer;
+  -webkit-transition:transform .15s ease,background-color .15s ease,box-shadow .15s ease;
+  transition:transform .15s ease,background-color .15s ease,box-shadow .15s ease;
+}
+.btn:hover:not(:disabled){background:#ececf1}
+.btn:active:not(:disabled){-webkit-transform:scale(.97);transform:scale(.97)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(168,85,247,.5)}
+.btn.ghost:hover:not(:disabled){background:rgba(168,85,247,.12);border-color:#a855f7}
+.btn:focus{
+  outline:none;
+  box-shadow:0 0 0 2px #0b0b0e,0 0 0 4px #a855f7,0 0 20px rgba(168,85,247,.45);
+}
+.btn:disabled{
+  background:#1a1a20;color:#55525e;border-color:transparent;
+  cursor:not-allowed;box-shadow:none;
+}
+
+#note{margin-top:14px;font-size:11px;color:#6f6b7a;min-height:16px;text-align:center}
+
+/* status values fade between colours instead of snapping */
+.val{-webkit-transition:color .35s ease,text-shadow .35s ease;transition:color .35s ease,text-shadow .35s ease}
+
+/* focused button: soft purple halo that breathes (opacity only, GPU friendly) */
+.btn{position:relative}
+.btn:focus::after{
+  content:&quot;&quot;;position:absolute;top:-7px;left:-7px;right:-7px;bottom:-7px;
+  border-radius:999px;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(168,85,247,.42),rgba(168,85,247,0) 70%);
+  -webkit-animation:halo 2.4s ease-in-out infinite;animation:halo 2.4s ease-in-out infinite;
+}
+
+/* footer note under the panel: the box itself stays plain, only the text shines */
+#tip{
+  width:calc(100% - 32px);max-width:440px;margin:18px auto 0;
+  text-align:center;font:600 12px/1.4 &quot;census-variable&quot;,sans-serif;font-variation-settings:&#x27;CAPH&#x27; 100;
+  letter-spacing:.04em;color:#d8b4fe;
+  text-shadow:0 0 8px rgba(168,85,247,.6),0 0 16px rgba(168,85,247,.3);
+  -webkit-animation:rowIn .6s ease-out .5s both;animation:rowIn .6s ease-out .5s both;
+}
+/* left-to-right sheen painted only inside the glyphs: a moving gradient
+   clipped to the text (background-position animation, small element only) */
+.tip-text{
+  display:inline-block;
+  background-image:linear-gradient(90deg,#d8b4fe 0%,#d8b4fe 42%,#ffffff 50%,#d8b4fe 58%,#d8b4fe 100%);
+  background-size:300% 100%;
+  background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  -webkit-animation:textSheen 3s ease-in-out 1s infinite;animation:textSheen 3s ease-in-out 1s infinite;
+}
+
+@-webkit-keyframes halo{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes halo{0%,100%{opacity:.55}50%{opacity:1}}
+@-webkit-keyframes textSheen{from{background-position:100% 0}to{background-position:0% 0}}
+@keyframes textSheen{from{background-position:100% 0}to{background-position:0% 0}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{-webkit-animation:none!important;animation:none!important;-webkit-transition:none!important;transition:none!important}
+}
+
+html[dir=&quot;rtl&quot;] .lbl{white-space:normal}
+
+@-webkit-keyframes cardIn{from{opacity:0;-webkit-transform:translateY(10px);transform:translateY(10px)}to{opacity:1;-webkit-transform:none;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@-webkit-keyframes rowIn{from{opacity:0;-webkit-transform:translateY(6px);transform:translateY(6px)}to{opacity:1;-webkit-transform:none;transform:none}}
+@keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;w&quot;&gt;
+  &lt;div id=&quot;picker&quot; style=&quot;display:block&quot;&gt;
+    &lt;div class=&quot;ptitle&quot; id=&quot;picker-title&quot;&gt;Choose Payload (Press X)&lt;/div&gt;
+    &lt;div class=&quot;btns&quot; id=&quot;btn-container&quot;&gt;&lt;button class=&quot;btn&quot; tabindex=&quot;1&quot;&gt;GoldHEN&lt;/button&gt;&lt;button class=&quot;btn ghost&quot; tabindex=&quot;2&quot;&gt;HEN&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lbl&quot; data-i18n=&quot;fw&quot;&gt;Firmware&lt;/span&gt;&lt;span class=&quot;val ok&quot; id=&quot;v-fw&quot;&gt;14.05&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lbl&quot; data-i18n=&quot;support&quot;&gt;Support&lt;/span&gt;&lt;span class=&quot;val ok&quot; id=&quot;v-sup&quot;&gt;Supported&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lbl&quot; data-i18n=&quot;status&quot;&gt;Status&lt;/span&gt;&lt;span class=&quot;val ok&quot; id=&quot;v-st&quot;&gt;Ready&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lbl&quot; data-i18n=&quot;cache&quot;&gt;Cache&lt;/span&gt;&lt;span class=&quot;val ok&quot; id=&quot;v-cache&quot;&gt;cached -- offline ready&lt;/span&gt;&lt;/div&gt;
+  &lt;hr&gt;
+  &lt;div id=&quot;note&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;brand&quot;&gt;&lt;span class=&quot;hand&quot;&gt;exotic-devx&lt;/span&gt;&amp;nbsp;| 9.XX - 14.05&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;tip&quot;&gt;&lt;span class=&quot;tip-text&quot;&gt;note: delete cookies and data web for working :)&lt;/span&gt;&lt;/div&gt;
+
+
+
+
+&lt;/body&gt;
+&lt;/html&gt;
+" width="1920" height="1080" scrolling="no" title="Home - supported console"></iframe></div></figure>
+<figure class="tv"><figcaption>Home - unsupported firmware</figcaption>
+<div class="scale"><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; manifest=&quot;cache.appcache&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;exotic-devx&lt;/title&gt;
+&lt;style&gt;
+/* handwritten brand font shipped in fonts/ */
+@font-face{
+  font-family:&quot;OGYIGO&quot;;
+  src:url(&quot;fonts/OGYIGO.ttf&quot;) format(&quot;truetype&quot;);
+  font-display:swap;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:#000;
+  background-image:radial-gradient(ellipse 90% 55% at 50% 0%,rgba(168,85,247,.16),rgba(0,0,0,0) 70%);
+  color:#f5f5f7;
+  font:14px/1.5 &quot;census-variable&quot;,sans-serif;
+  font-variation-settings:&#x27;CAPH&#x27; 100;
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 0;
+}
+#w{
+  width:calc(100% - 32px);max-width:440px;
+  padding:28px 22px 22px;
+  background:#0b0b0e;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:28px;
+  box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 36px rgba(168,85,247,.14);
+  -webkit-animation:cardIn .45s ease-out both;
+  animation:cardIn .45s ease-out both;
+}
+
+.brand{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:#fff;margin:22px 0 0;
+}
+.brand::before{
+  content:&quot;&quot;;width:8px;height:8px;border-radius:50%;
+  background:#a855f7;box-shadow:0 0 10px rgba(168,85,247,.9);
+}
+
+.row{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  min-height:44px;padding:10px 14px;margin-bottom:8px;
+  background:#131317;border:1px solid rgba(255,255,255,.05);border-radius:14px;
+  -webkit-animation:rowIn .4s ease-out both;animation:rowIn .4s ease-out both;
+}
+.row:nth-of-type(2){-webkit-animation-delay:.06s;animation-delay:.06s}
+.row:nth-of-type(3){-webkit-animation-delay:.12s;animation-delay:.12s}
+.row:nth-of-type(4){-webkit-animation-delay:.18s;animation-delay:.18s}
+.row:nth-of-type(5){-webkit-animation-delay:.24s;animation-delay:.24s}
+.lbl{color:#8e8a99;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.val{font:13px/1.3 &quot;census-variable&quot;,sans-serif;font-variation-settings:&#x27;CAPH&#x27; 100;color:#e5e5ea;text-align:right;word-break:break-all}
+
+hr{
+  border:none;height:1px;margin:18px 0;
+  background:linear-gradient(90deg,rgba(168,85,247,0),rgba(168,85,247,.55),rgba(168,85,247,0));
+}
+
+/* handwritten brand word: system script faces, no external file needed */
+.hand{
+  font-family:&quot;OGYIGO&quot;,&quot;Segoe Script&quot;,&quot;Bradley Hand&quot;,cursive;
+  font-size:22px;font-weight:400;letter-spacing:0;text-transform:none;
+  color:#fff;text-shadow:0 0 10px rgba(255,255,255,.35);
+}
+
+/* status colours: declared after .val so they win */
+.ok{color:#fff}
+.warn{color:#c084fc}
+.err{color:#e9d5ff}
+.dim{color:#6f6b7a}
+
+#picker{margin:0 0 22px;display:none;-webkit-animation:rowIn .4s ease-out both;animation:rowIn .4s ease-out both}
+.ptitle{
+  font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:#8e8a99;margin-bottom:12px;text-align:center;
+}
+.btns{display:flex;gap:10px}
+.btn{
+  flex:1;height:52px;padding:0 16px;border-radius:999px;
+  border:1px solid transparent;
+  background:#fff;color:#000;
+  font:700 13px/1 &quot;census-variable&quot;,sans-serif;font-variation-settings:&#x27;CAPH&#x27; 100;
+  letter-spacing:.08em;text-transform:uppercase;text-align:center;cursor:pointer;
+  -webkit-transition:transform .15s ease,background-color .15s ease,box-shadow .15s ease;
+  transition:transform .15s ease,background-color .15s ease,box-shadow .15s ease;
+}
+.btn:hover:not(:disabled){background:#ececf1}
+.btn:active:not(:disabled){-webkit-transform:scale(.97);transform:scale(.97)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(168,85,247,.5)}
+.btn.ghost:hover:not(:disabled){background:rgba(168,85,247,.12);border-color:#a855f7}
+.btn:focus{
+  outline:none;
+  box-shadow:0 0 0 2px #0b0b0e,0 0 0 4px #a855f7,0 0 20px rgba(168,85,247,.45);
+}
+.btn:disabled{
+  background:#1a1a20;color:#55525e;border-color:transparent;
+  cursor:not-allowed;box-shadow:none;
+}
+
+#note{margin-top:14px;font-size:11px;color:#6f6b7a;min-height:16px;text-align:center}
+
+/* status values fade between colours instead of snapping */
+.val{-webkit-transition:color .35s ease,text-shadow .35s ease;transition:color .35s ease,text-shadow .35s ease}
+
+/* focused button: soft purple halo that breathes (opacity only, GPU friendly) */
+.btn{position:relative}
+.btn:focus::after{
+  content:&quot;&quot;;position:absolute;top:-7px;left:-7px;right:-7px;bottom:-7px;
+  border-radius:999px;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(168,85,247,.42),rgba(168,85,247,0) 70%);
+  -webkit-animation:halo 2.4s ease-in-out infinite;animation:halo 2.4s ease-in-out infinite;
+}
+
+/* footer note under the panel: the box itself stays plain, only the text shines */
+#tip{
+  width:calc(100% - 32px);max-width:440px;margin:18px auto 0;
+  text-align:center;font:600 12px/1.4 &quot;census-variable&quot;,sans-serif;font-variation-settings:&#x27;CAPH&#x27; 100;
+  letter-spacing:.04em;color:#d8b4fe;
+  text-shadow:0 0 8px rgba(168,85,247,.6),0 0 16px rgba(168,85,247,.3);
+  -webkit-animation:rowIn .6s ease-out .5s both;animation:rowIn .6s ease-out .5s both;
+}
+/* left-to-right sheen painted only inside the glyphs: a moving gradient
+   clipped to the text (background-position animation, small element only) */
+.tip-text{
+  display:inline-block;
+  background-image:linear-gradient(90deg,#d8b4fe 0%,#d8b4fe 42%,#ffffff 50%,#d8b4fe 58%,#d8b4fe 100%);
+  background-size:300% 100%;
+  background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  -webkit-animation:textSheen 3s ease-in-out 1s infinite;animation:textSheen 3s ease-in-out 1s infinite;
+}
+
+@-webkit-keyframes halo{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes halo{0%,100%{opacity:.55}50%{opacity:1}}
+@-webkit-keyframes textSheen{from{background-position:100% 0}to{background-position:0% 0}}
+@keyframes textSheen{from{background-position:100% 0}to{background-position:0% 0}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{-webkit-animation:none!important;animation:none!important;-webkit-transition:none!important;transition:none!important}
+}
+
+html[dir=&quot;rtl&quot;] .lbl{white-space:normal}
+
+@-webkit-keyframes cardIn{from{opacity:0;-webkit-transform:translateY(10px);transform:translateY(10px)}to{opacity:1;-webkit-transform:none;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@-webkit-keyframes rowIn{from{opacity:0;-webkit-transform:translateY(6px);transform:translateY(6px)}to{opacity:1;-webkit-transform:none;transform:none}}
+@keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;w&quot;&gt;
+  &lt;div id=&quot;picker&quot; style=&quot;display:block&quot;&gt;
+    &lt;div class=&quot;ptitle&quot; id=&quot;picker-title&quot;&gt;Unsupported (13.50)&lt;/div&gt;
+    &lt;div class=&quot;btns&quot; id=&quot;btn-container&quot;&gt;&lt;button class=&quot;btn ghost&quot;&gt;Run Anyway&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lbl&quot; data-i18n=&quot;fw&quot;&gt;Firmware&lt;/span&gt;&lt;span class=&quot;val ok&quot; id=&quot;v-fw&quot;&gt;13.50&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lbl&quot; data-i18n=&quot;support&quot;&gt;Support&lt;/span&gt;&lt;span class=&quot;val err&quot; id=&quot;v-sup&quot;&gt;Not supported&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lbl&quot; data-i18n=&quot;status&quot;&gt;Status&lt;/span&gt;&lt;span class=&quot;val err&quot; id=&quot;v-st&quot;&gt;Unsupported firmware&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lbl&quot; data-i18n=&quot;cache&quot;&gt;Cache&lt;/span&gt;&lt;span class=&quot;val ok&quot; id=&quot;v-cache&quot;&gt;cached -- offline ready&lt;/span&gt;&lt;/div&gt;
+  &lt;hr&gt;
+  &lt;div id=&quot;note&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;brand&quot;&gt;&lt;span class=&quot;hand&quot;&gt;exotic-devx&lt;/span&gt;&amp;nbsp;| 9.XX - 14.05&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;tip&quot;&gt;&lt;span class=&quot;tip-text&quot;&gt;note: delete cookies and data web for working :)&lt;/span&gt;&lt;/div&gt;
+
+
+
+
+&lt;/body&gt;
+&lt;/html&gt;
+" width="1920" height="1080" scrolling="no" title="Home - unsupported firmware"></iframe></div></figure>
+<figure class="tv"><figcaption>404 page</figcaption>
+<div class="scale"><iframe srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,viewport-fit=cover&quot;&gt;
+&lt;meta http-equiv=&quot;refresh&quot; content=&quot;5; url=./&quot;&gt;
+&lt;title&gt;404 — exotic-devx&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:#000;
+  background-image:radial-gradient(ellipse 90% 55% at 50% 10%,rgba(168,85,247,.16),rgba(0,0,0,0) 70%);
+  color:#f5f5f7;
+  font-family:-apple-system,&quot;Helvetica Neue&quot;,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px 16px;text-align:center;
+}
+.card{
+  width:min(92vw,380px);
+  padding:30px 24px 26px;
+  background:#0b0b0e;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:28px;
+  box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 36px rgba(168,85,247,.14);
+  -webkit-animation:cardIn .45s ease-out both;
+  animation:cardIn .45s ease-out both;
+}
+.brandrow{display:flex;align-items:center;justify-content:center;gap:9px;margin:20px 0 0}
+.brandrow::before{
+  content:&quot;&quot;;width:8px;height:8px;border-radius:50%;
+  background:#a855f7;box-shadow:0 0 10px rgba(168,85,247,.9);
+}
+.wordmark{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.err{
+  font-family:Menlo,Consolas,&quot;Courier New&quot;,monospace;
+  font-size:52px;font-weight:700;letter-spacing:.02em;line-height:1;
+  color:#fff;
+  text-shadow:0 0 22px rgba(168,85,247,.55);
+  -webkit-animation:rowIn .45s ease-out .1s both;
+  animation:rowIn .45s ease-out .1s both;
+}
+.msg{font-size:15px;font-weight:600;margin:16px 0 6px;color:#f5f5f7}
+.subtext{font-size:12px;color:#8e8a99;line-height:1.5;margin-top:14px}
+.btn{
+  display:block;width:100%;height:50px;line-height:50px;border-radius:999px;
+  font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;margin-top:20px;
+  background:#fff;color:#000;border:1px solid transparent;
+  -webkit-transition:background-color .15s ease,box-shadow .15s ease;
+  transition:background-color .15s ease,box-shadow .15s ease;
+}
+.btn:hover{background:#ececf1}
+.btn:focus{outline:none;box-shadow:0 0 0 2px #0b0b0e,0 0 0 4px #a855f7,0 0 20px rgba(168,85,247,.45)}
+@-webkit-keyframes cardIn{from{opacity:0;-webkit-transform:translateY(10px);transform:translateY(10px)}to{opacity:1;-webkit-transform:none;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@-webkit-keyframes rowIn{from{opacity:0;-webkit-transform:translateY(6px);transform:translateY(6px)}to{opacity:1;-webkit-transform:none;transform:none}}
+@keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;div class=&quot;err&quot;&gt;404&lt;/div&gt;
+    &lt;div class=&quot;msg&quot;&gt;Page not found. Redirecting...&lt;/div&gt;
+    &lt;a class=&quot;btn&quot; id=&quot;home&quot; href=&quot;./&quot;&gt;Take me home now&lt;/a&gt;
+    &lt;div class=&quot;subtext&quot;&gt;taking you home in &lt;span id=&quot;t&quot;&gt;5&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;brandrow&quot;&gt;&lt;div class=&quot;wordmark&quot;&gt;exotic-devx&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  
+  
+&lt;/body&gt;
+&lt;/html&gt;
+" width="1920" height="1080" scrolling="no" title="404 page"></iframe></div></figure>
+<figure class="tv"><figcaption>Loader - starting</figcaption>
+<div class="scale"><iframe srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; manifest=&quot;cache.appcache&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot; /&gt;
+    &lt;title&gt;exotic-devx&lt;/title&gt;
+    &lt;style&gt;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; background: #000; color: #f5f5f7;
+  background-image: radial-gradient(ellipse 90% 50% at 50% 0%, rgba(168,85,247,.14), rgba(0,0,0,0) 70%);
+  font: 14px/1.5 -apple-system, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+
+#brand {
+  position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 2;
+  padding: 16px 22px; margin: 0;
+  background: #0b0b0e; border: 1px solid rgba(255,255,255,.08); border-radius: 18px;
+  font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: #fff; display: flex; align-items: center; justify-content: center; gap: 9px;
+}
+#brand::before { content: &quot;&quot;; width: 8px; height: 8px; border-radius: 50%;
+  background: #a855f7; box-shadow: 0 0 10px rgba(168,85,247,.9); }
+
+#spin {
+  position: fixed; top: calc(50% + 24px); left: 50%;
+  width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border: 3px solid rgba(255,255,255,.1); border-top-color: #a855f7; border-radius: 50%;
+  -webkit-animation: spin .9s linear infinite; animation: spin .9s linear infinite;
+}
+
+#msg {
+  position: fixed; top: 50%; left: 0; right: 0; transform: translateY(-50%);
+  padding: 0 24px; text-align: center;
+  font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: #e9d5ff; display: none;
+}
+
+#success {
+  position: fixed; top: 50%; left: 50%;
+  -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%);
+  display: none; flex-direction: column; align-items: center; gap: 18px;
+  text-align: center; padding: 0 24px; width: 100%;
+}
+#success-check {
+  width: 76px; height: 76px; border-radius: 50%;
+  background: #a855f7;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.15), 0 0 30px rgba(168,85,247,.5);
+  display: flex; align-items: center; justify-content: center;
+  -webkit-animation: popIn .4s cubic-bezier(.2,.9,.3,1.2) both;
+  animation: popIn .4s cubic-bezier(.2,.9,.3,1.2) both;
+}
+#success-check svg {
+  width: 36px; height: 36px; stroke: #fff; stroke-width: 3.5;
+  stroke-linecap: round; stroke-linejoin: round; fill: none;
+}
+#success-check svg polyline {
+  stroke-dasharray: 50; stroke-dashoffset: 50;
+  /* No delay: the checkmark must draw from the first frame, like the circle
+     pop and the label. A delayed draw let the payload launch tear down the
+     WebProcess before the check had started, leaving an empty circle. */
+  -webkit-animation: drawCheck .35s ease both; animation: drawCheck .35s ease both;
+}
+#success-label {
+  font-size: 20px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: #fff;
+  /* No animation delay (see note above): the label fades in from frame one. */
+  -webkit-animation: fadeUp .4s ease both; animation: fadeUp .4s ease both;
+}
+#success-sub {
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #8e8a99;
+  -webkit-animation: fadeUp .4s ease .1s both; animation: fadeUp .4s ease .1s both;
+}
+
+#wrap { padding: 0; }
+#state, #out { display: none; }
+
+body.done  #spin,
+body.fail  #spin  { display: none; }
+
+body.done  #success { display: flex; }
+body.fail  #msg     { display: block; }
+
+body.log   #spin,
+body.log   #msg,
+body.log   #success { display: none; }
+body.log   #wrap    { padding: 14px 14px 84px; }
+body.log   #state   { display: block; font-size: 15px; font-weight: 700; margin: 6px 6px 12px; letter-spacing: .08em; color: #fff; }
+body.log   #out     { display: block; white-space: pre-wrap;
+  font: 12px/1.55 Menlo, Consolas, &quot;Courier New&quot;, monospace; color: #e5e5ea;
+  background: #0b0b0e; border: 1px solid rgba(255,255,255,.08); border-radius: 18px;
+  padding: 16px; height: calc(100vh - 190px); overflow: auto; }
+
+.ok   { color: #fff; }
+.bad  { color: #e9d5ff; }
+.warn { color: #c084fc; }
+code  { color: #fff; background: #1a1a20; border-radius: 6px; padding: 2px 6px; }
+
+@-webkit-keyframes spin { to { -webkit-transform: rotate(360deg); transform: rotate(360deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@-webkit-keyframes popIn { from { opacity: 0; -webkit-transform: scale(.4); transform: scale(.4); } to { opacity: 1; -webkit-transform: scale(1); transform: scale(1); } }
+@keyframes popIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@-webkit-keyframes drawCheck { to { stroke-dashoffset: 0; } }
+@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+@-webkit-keyframes fadeUp { from { opacity: 0; -webkit-transform: translateY(10px); transform: translateY(10px); } to { opacity: 1; -webkit-transform: none; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+&lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body class=&quot;&quot;&gt;
+
+    &lt;div id=&quot;spin&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;msg&quot; data-i18n=&quot;restart_console&quot;&gt;Restart your console&lt;/div&gt;
+
+    &lt;div id=&quot;success&quot;&gt;
+      &lt;div id=&quot;success-check&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot;&gt;
+          &lt;polyline points=&quot;4,13 9,18 20,7&quot; /&gt;
+        &lt;/svg&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;success-label&quot; data-i18n=&quot;jb_success&quot;&gt;Jailbreak Successful&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;wrap&quot;&gt;&lt;div id=&quot;state&quot;&gt;&lt;/div&gt;&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div id=&quot;brand&quot;&gt;exotic-devx | 9.XX - 14.05&lt;/div&gt;
+
+    
+    
+    
+    
+  &lt;/body&gt;
+&lt;/html&gt;
+" width="1920" height="1080" scrolling="no" title="Loader - starting"></iframe></div></figure>
+<figure class="tv"><figcaption>Loader - success</figcaption>
+<div class="scale"><iframe srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; manifest=&quot;cache.appcache&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot; /&gt;
+    &lt;title&gt;exotic-devx&lt;/title&gt;
+    &lt;style&gt;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; background: #000; color: #f5f5f7;
+  background-image: radial-gradient(ellipse 90% 50% at 50% 0%, rgba(168,85,247,.14), rgba(0,0,0,0) 70%);
+  font: 14px/1.5 -apple-system, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+
+#brand {
+  position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 2;
+  padding: 16px 22px; margin: 0;
+  background: #0b0b0e; border: 1px solid rgba(255,255,255,.08); border-radius: 18px;
+  font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: #fff; display: flex; align-items: center; justify-content: center; gap: 9px;
+}
+#brand::before { content: &quot;&quot;; width: 8px; height: 8px; border-radius: 50%;
+  background: #a855f7; box-shadow: 0 0 10px rgba(168,85,247,.9); }
+
+#spin {
+  position: fixed; top: calc(50% + 24px); left: 50%;
+  width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border: 3px solid rgba(255,255,255,.1); border-top-color: #a855f7; border-radius: 50%;
+  -webkit-animation: spin .9s linear infinite; animation: spin .9s linear infinite;
+}
+
+#msg {
+  position: fixed; top: 50%; left: 0; right: 0; transform: translateY(-50%);
+  padding: 0 24px; text-align: center;
+  font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: #e9d5ff; display: none;
+}
+
+#success {
+  position: fixed; top: 50%; left: 50%;
+  -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%);
+  display: none; flex-direction: column; align-items: center; gap: 18px;
+  text-align: center; padding: 0 24px; width: 100%;
+}
+#success-check {
+  width: 76px; height: 76px; border-radius: 50%;
+  background: #a855f7;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.15), 0 0 30px rgba(168,85,247,.5);
+  display: flex; align-items: center; justify-content: center;
+  -webkit-animation: popIn .4s cubic-bezier(.2,.9,.3,1.2) both;
+  animation: popIn .4s cubic-bezier(.2,.9,.3,1.2) both;
+}
+#success-check svg {
+  width: 36px; height: 36px; stroke: #fff; stroke-width: 3.5;
+  stroke-linecap: round; stroke-linejoin: round; fill: none;
+}
+#success-check svg polyline {
+  stroke-dasharray: 50; stroke-dashoffset: 50;
+  /* No delay: the checkmark must draw from the first frame, like the circle
+     pop and the label. A delayed draw let the payload launch tear down the
+     WebProcess before the check had started, leaving an empty circle. */
+  -webkit-animation: drawCheck .35s ease both; animation: drawCheck .35s ease both;
+}
+#success-label {
+  font-size: 20px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: #fff;
+  /* No animation delay (see note above): the label fades in from frame one. */
+  -webkit-animation: fadeUp .4s ease both; animation: fadeUp .4s ease both;
+}
+#success-sub {
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #8e8a99;
+  -webkit-animation: fadeUp .4s ease .1s both; animation: fadeUp .4s ease .1s both;
+}
+
+#wrap { padding: 0; }
+#state, #out { display: none; }
+
+body.done  #spin,
+body.fail  #spin  { display: none; }
+
+body.done  #success { display: flex; }
+body.fail  #msg     { display: block; }
+
+body.log   #spin,
+body.log   #msg,
+body.log   #success { display: none; }
+body.log   #wrap    { padding: 14px 14px 84px; }
+body.log   #state   { display: block; font-size: 15px; font-weight: 700; margin: 6px 6px 12px; letter-spacing: .08em; color: #fff; }
+body.log   #out     { display: block; white-space: pre-wrap;
+  font: 12px/1.55 Menlo, Consolas, &quot;Courier New&quot;, monospace; color: #e5e5ea;
+  background: #0b0b0e; border: 1px solid rgba(255,255,255,.08); border-radius: 18px;
+  padding: 16px; height: calc(100vh - 190px); overflow: auto; }
+
+.ok   { color: #fff; }
+.bad  { color: #e9d5ff; }
+.warn { color: #c084fc; }
+code  { color: #fff; background: #1a1a20; border-radius: 6px; padding: 2px 6px; }
+
+@-webkit-keyframes spin { to { -webkit-transform: rotate(360deg); transform: rotate(360deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@-webkit-keyframes popIn { from { opacity: 0; -webkit-transform: scale(.4); transform: scale(.4); } to { opacity: 1; -webkit-transform: scale(1); transform: scale(1); } }
+@keyframes popIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@-webkit-keyframes drawCheck { to { stroke-dashoffset: 0; } }
+@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+@-webkit-keyframes fadeUp { from { opacity: 0; -webkit-transform: translateY(10px); transform: translateY(10px); } to { opacity: 1; -webkit-transform: none; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+&lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body class=&quot;done&quot;&gt;
+
+    &lt;div id=&quot;spin&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;msg&quot; data-i18n=&quot;restart_console&quot;&gt;Restart your console&lt;/div&gt;
+
+    &lt;div id=&quot;success&quot;&gt;
+      &lt;div id=&quot;success-check&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot;&gt;
+          &lt;polyline points=&quot;4,13 9,18 20,7&quot; /&gt;
+        &lt;/svg&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;success-label&quot; data-i18n=&quot;jb_success&quot;&gt;Jailbreak Successful&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;wrap&quot;&gt;&lt;div id=&quot;state&quot;&gt;&lt;/div&gt;&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div id=&quot;brand&quot;&gt;exotic-devx | 9.XX - 14.05&lt;/div&gt;
+
+    
+    
+    
+    
+  &lt;/body&gt;
+&lt;/html&gt;
+" width="1920" height="1080" scrolling="no" title="Loader - success"></iframe></div></figure>
+<figure class="tv"><figcaption>Loader - error</figcaption>
+<div class="scale"><iframe srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; manifest=&quot;cache.appcache&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot; /&gt;
+    &lt;title&gt;exotic-devx&lt;/title&gt;
+    &lt;style&gt;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; background: #000; color: #f5f5f7;
+  background-image: radial-gradient(ellipse 90% 50% at 50% 0%, rgba(168,85,247,.14), rgba(0,0,0,0) 70%);
+  font: 14px/1.5 -apple-system, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+
+#brand {
+  position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 2;
+  padding: 16px 22px; margin: 0;
+  background: #0b0b0e; border: 1px solid rgba(255,255,255,.08); border-radius: 18px;
+  font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: #fff; display: flex; align-items: center; justify-content: center; gap: 9px;
+}
+#brand::before { content: &quot;&quot;; width: 8px; height: 8px; border-radius: 50%;
+  background: #a855f7; box-shadow: 0 0 10px rgba(168,85,247,.9); }
+
+#spin {
+  position: fixed; top: calc(50% + 24px); left: 50%;
+  width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border: 3px solid rgba(255,255,255,.1); border-top-color: #a855f7; border-radius: 50%;
+  -webkit-animation: spin .9s linear infinite; animation: spin .9s linear infinite;
+}
+
+#msg {
+  position: fixed; top: 50%; left: 0; right: 0; transform: translateY(-50%);
+  padding: 0 24px; text-align: center;
+  font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: #e9d5ff; display: none;
+}
+
+#success {
+  position: fixed; top: 50%; left: 50%;
+  -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%);
+  display: none; flex-direction: column; align-items: center; gap: 18px;
+  text-align: center; padding: 0 24px; width: 100%;
+}
+#success-check {
+  width: 76px; height: 76px; border-radius: 50%;
+  background: #a855f7;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.15), 0 0 30px rgba(168,85,247,.5);
+  display: flex; align-items: center; justify-content: center;
+  -webkit-animation: popIn .4s cubic-bezier(.2,.9,.3,1.2) both;
+  animation: popIn .4s cubic-bezier(.2,.9,.3,1.2) both;
+}
+#success-check svg {
+  width: 36px; height: 36px; stroke: #fff; stroke-width: 3.5;
+  stroke-linecap: round; stroke-linejoin: round; fill: none;
+}
+#success-check svg polyline {
+  stroke-dasharray: 50; stroke-dashoffset: 50;
+  /* No delay: the checkmark must draw from the first frame, like the circle
+     pop and the label. A delayed draw let the payload launch tear down the
+     WebProcess before the check had started, leaving an empty circle. */
+  -webkit-animation: drawCheck .35s ease both; animation: drawCheck .35s ease both;
+}
+#success-label {
+  font-size: 20px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: #fff;
+  /* No animation delay (see note above): the label fades in from frame one. */
+  -webkit-animation: fadeUp .4s ease both; animation: fadeUp .4s ease both;
+}
+#success-sub {
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #8e8a99;
+  -webkit-animation: fadeUp .4s ease .1s both; animation: fadeUp .4s ease .1s both;
+}
+
+#wrap { padding: 0; }
+#state, #out { display: none; }
+
+body.done  #spin,
+body.fail  #spin  { display: none; }
+
+body.done  #success { display: flex; }
+body.fail  #msg     { display: block; }
+
+body.log   #spin,
+body.log   #msg,
+body.log   #success { display: none; }
+body.log   #wrap    { padding: 14px 14px 84px; }
+body.log   #state   { display: block; font-size: 15px; font-weight: 700; margin: 6px 6px 12px; letter-spacing: .08em; color: #fff; }
+body.log   #out     { display: block; white-space: pre-wrap;
+  font: 12px/1.55 Menlo, Consolas, &quot;Courier New&quot;, monospace; color: #e5e5ea;
+  background: #0b0b0e; border: 1px solid rgba(255,255,255,.08); border-radius: 18px;
+  padding: 16px; height: calc(100vh - 190px); overflow: auto; }
+
+.ok   { color: #fff; }
+.bad  { color: #e9d5ff; }
+.warn { color: #c084fc; }
+code  { color: #fff; background: #1a1a20; border-radius: 6px; padding: 2px 6px; }
+
+@-webkit-keyframes spin { to { -webkit-transform: rotate(360deg); transform: rotate(360deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@-webkit-keyframes popIn { from { opacity: 0; -webkit-transform: scale(.4); transform: scale(.4); } to { opacity: 1; -webkit-transform: scale(1); transform: scale(1); } }
+@keyframes popIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@-webkit-keyframes drawCheck { to { stroke-dashoffset: 0; } }
+@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+@-webkit-keyframes fadeUp { from { opacity: 0; -webkit-transform: translateY(10px); transform: translateY(10px); } to { opacity: 1; -webkit-transform: none; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+&lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body class=&quot;fail&quot;&gt;
+
+    &lt;div id=&quot;spin&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;msg&quot; data-i18n=&quot;restart_console&quot;&gt;Loader files unavailable. Reconnect Wi-Fi and reload index.html to refresh the cache.&lt;/div&gt;
+
+    &lt;div id=&quot;success&quot;&gt;
+      &lt;div id=&quot;success-check&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot;&gt;
+          &lt;polyline points=&quot;4,13 9,18 20,7&quot; /&gt;
+        &lt;/svg&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;success-label&quot; data-i18n=&quot;jb_success&quot;&gt;Jailbreak Successful&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;wrap&quot;&gt;&lt;div id=&quot;state&quot;&gt;&lt;/div&gt;&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div id=&quot;brand&quot;&gt;exotic-devx | 9.XX - 14.05&lt;/div&gt;
+
+    
+    
+    
+    
+  &lt;/body&gt;
+&lt;/html&gt;
+" width="1920" height="1080" scrolling="no" title="Loader - error"></iframe></div></figure>
+<figure class="tv"><figcaption>Loader - log view</figcaption>
+<div class="scale"><iframe srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; manifest=&quot;cache.appcache&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot; /&gt;
+    &lt;title&gt;exotic-devx&lt;/title&gt;
+    &lt;style&gt;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; background: #000; color: #f5f5f7;
+  background-image: radial-gradient(ellipse 90% 50% at 50% 0%, rgba(168,85,247,.14), rgba(0,0,0,0) 70%);
+  font: 14px/1.5 -apple-system, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+
+#brand {
+  position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 2;
+  padding: 16px 22px; margin: 0;
+  background: #0b0b0e; border: 1px solid rgba(255,255,255,.08); border-radius: 18px;
+  font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: #fff; display: flex; align-items: center; justify-content: center; gap: 9px;
+}
+#brand::before { content: &quot;&quot;; width: 8px; height: 8px; border-radius: 50%;
+  background: #a855f7; box-shadow: 0 0 10px rgba(168,85,247,.9); }
+
+#spin {
+  position: fixed; top: calc(50% + 24px); left: 50%;
+  width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border: 3px solid rgba(255,255,255,.1); border-top-color: #a855f7; border-radius: 50%;
+  -webkit-animation: spin .9s linear infinite; animation: spin .9s linear infinite;
+}
+
+#msg {
+  position: fixed; top: 50%; left: 0; right: 0; transform: translateY(-50%);
+  padding: 0 24px; text-align: center;
+  font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: #e9d5ff; display: none;
+}
+
+#success {
+  position: fixed; top: 50%; left: 50%;
+  -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%);
+  display: none; flex-direction: column; align-items: center; gap: 18px;
+  text-align: center; padding: 0 24px; width: 100%;
+}
+#success-check {
+  width: 76px; height: 76px; border-radius: 50%;
+  background: #a855f7;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.15), 0 0 30px rgba(168,85,247,.5);
+  display: flex; align-items: center; justify-content: center;
+  -webkit-animation: popIn .4s cubic-bezier(.2,.9,.3,1.2) both;
+  animation: popIn .4s cubic-bezier(.2,.9,.3,1.2) both;
+}
+#success-check svg {
+  width: 36px; height: 36px; stroke: #fff; stroke-width: 3.5;
+  stroke-linecap: round; stroke-linejoin: round; fill: none;
+}
+#success-check svg polyline {
+  stroke-dasharray: 50; stroke-dashoffset: 50;
+  /* No delay: the checkmark must draw from the first frame, like the circle
+     pop and the label. A delayed draw let the payload launch tear down the
+     WebProcess before the check had started, leaving an empty circle. */
+  -webkit-animation: drawCheck .35s ease both; animation: drawCheck .35s ease both;
+}
+#success-label {
+  font-size: 20px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: #fff;
+  /* No animation delay (see note above): the label fades in from frame one. */
+  -webkit-animation: fadeUp .4s ease both; animation: fadeUp .4s ease both;
+}
+#success-sub {
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #8e8a99;
+  -webkit-animation: fadeUp .4s ease .1s both; animation: fadeUp .4s ease .1s both;
+}
+
+#wrap { padding: 0; }
+#state, #out { display: none; }
+
+body.done  #spin,
+body.fail  #spin  { display: none; }
+
+body.done  #success { display: flex; }
+body.fail  #msg     { display: block; }
+
+body.log   #spin,
+body.log   #msg,
+body.log   #success { display: none; }
+body.log   #wrap    { padding: 14px 14px 84px; }
+body.log   #state   { display: block; font-size: 15px; font-weight: 700; margin: 6px 6px 12px; letter-spacing: .08em; color: #fff; }
+body.log   #out     { display: block; white-space: pre-wrap;
+  font: 12px/1.55 Menlo, Consolas, &quot;Courier New&quot;, monospace; color: #e5e5ea;
+  background: #0b0b0e; border: 1px solid rgba(255,255,255,.08); border-radius: 18px;
+  padding: 16px; height: calc(100vh - 190px); overflow: auto; }
+
+.ok   { color: #fff; }
+.bad  { color: #e9d5ff; }
+.warn { color: #c084fc; }
+code  { color: #fff; background: #1a1a20; border-radius: 6px; padding: 2px 6px; }
+
+@-webkit-keyframes spin { to { -webkit-transform: rotate(360deg); transform: rotate(360deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@-webkit-keyframes popIn { from { opacity: 0; -webkit-transform: scale(.4); transform: scale(.4); } to { opacity: 1; -webkit-transform: scale(1); transform: scale(1); } }
+@keyframes popIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@-webkit-keyframes drawCheck { to { stroke-dashoffset: 0; } }
+@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+@-webkit-keyframes fadeUp { from { opacity: 0; -webkit-transform: translateY(10px); transform: translateY(10px); } to { opacity: 1; -webkit-transform: none; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+&lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body class=&quot;log&quot;&gt;
+
+    &lt;div id=&quot;spin&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;msg&quot; data-i18n=&quot;restart_console&quot;&gt;Restart your console&lt;/div&gt;
+
+    &lt;div id=&quot;success&quot;&gt;
+      &lt;div id=&quot;success-check&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot;&gt;
+          &lt;polyline points=&quot;4,13 9,18 20,7&quot; /&gt;
+        &lt;/svg&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;success-label&quot; data-i18n=&quot;jb_success&quot;&gt;Jailbreak Successful&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;wrap&quot;&gt;&lt;div id=&quot;state&quot;&gt;GoldHEN - running&lt;/div&gt;&lt;div id=&quot;out&quot;&gt;[jb] stage 1 ok: firmware 14.05
+[jb] stage 2 ok: kernel r/w
+[jb] loading goldhen.bin ...
+[jb] goldhen 2.4b19.2 started&lt;/div&gt;&lt;/div&gt;
+    &lt;div id=&quot;brand&quot;&gt;exotic-devx | 9.XX - 14.05&lt;/div&gt;
+
+    
+    
+    
+    
+  &lt;/body&gt;
+&lt;/html&gt;
+" width="1920" height="1080" scrolling="no" title="Loader - log view"></iframe></div></figure>
+</div>
+</body></html>
