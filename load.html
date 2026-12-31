@@ -12,7 +12,8 @@ html, body { min-height: 100%; background: #000; color: #f5f5f7;
   -webkit-font-smoothing: antialiased; }
 
 #brand {
-  padding: 16px 22px; margin: 14px 14px 0;
+  position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 2;
+  padding: 16px 22px; margin: 0;
   background: #0b0b0e; border: 1px solid rgba(255,255,255,.08); border-radius: 18px;
   font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
   color: #fff; display: flex; align-items: center; justify-content: center; gap: 9px;
@@ -82,12 +83,12 @@ body.fail  #msg     { display: block; }
 body.log   #spin,
 body.log   #msg,
 body.log   #success { display: none; }
-body.log   #wrap    { padding: 14px 14px 18px; }
+body.log   #wrap    { padding: 14px 14px 84px; }
 body.log   #state   { display: block; font-size: 15px; font-weight: 700; margin: 6px 6px 12px; letter-spacing: .08em; color: #fff; }
 body.log   #out     { display: block; white-space: pre-wrap;
   font: 12px/1.55 Menlo, Consolas, "Courier New", monospace; color: #e5e5ea;
   background: #0b0b0e; border: 1px solid rgba(255,255,255,.08); border-radius: 18px;
-  padding: 16px; height: calc(100vh - 136px); overflow: auto; }
+  padding: 16px; height: calc(100vh - 190px); overflow: auto; }
 
 .ok   { color: #fff; }
 .bad  { color: #e9d5ff; }
@@ -105,7 +106,6 @@ code  { color: #fff; background: #1a1a20; border-radius: 6px; padding: 2px 6px; 
 </style>
   </head>
   <body>
-    <div id="brand">exotic-devx | 9.XX - 14.05</div>
 
     <div id="spin"></div>
     <div id="msg" data-i18n="restart_console">Restart your console</div>
@@ -120,6 +120,7 @@ code  { color: #fff; background: #1a1a20; border-radius: 6px; padding: 2px 6px; 
     </div>
 
     <div id="wrap"><div id="state"></div><div id="out"></div></div>
+    <div id="brand">exotic-devx | 9.XX - 14.05</div>
 
     <script>
 /* exotic-devx | English-only UI strings (always English, regardless of browser locale). */

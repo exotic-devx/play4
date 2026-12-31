@@ -36,7 +36,7 @@ body{
 .brand{
   display:flex;align-items:center;justify-content:center;gap:9px;
   font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
-  color:#fff;margin-bottom:22px;
+  color:#fff;margin:22px 0 0;
 }
 .brand::before{
   content:"";width:8px;height:8px;border-radius:50%;
@@ -74,7 +74,7 @@ hr{
 .err{color:#e9d5ff}
 .dim{color:#6f6b7a}
 
-#picker{margin-top:6px;display:none;-webkit-animation:rowIn .4s ease-out both;animation:rowIn .4s ease-out both}
+#picker{margin:0 0 22px;display:none;-webkit-animation:rowIn .4s ease-out both;animation:rowIn .4s ease-out both}
 .ptitle{
   font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
   color:#8e8a99;margin-bottom:12px;text-align:center;
@@ -155,18 +155,17 @@ html[dir="rtl"] .lbl{white-space:normal}
 </head>
 <body>
 <div id="w">
-  <div class="brand"><span class="hand">exotic-devx</span>&nbsp;| 9.XX - 14.05</div>
+  <div id="picker">
+    <div class="ptitle" id="picker-title">Ready</div>
+    <div class="btns" id="btn-container"></div>
+  </div>
   <div class="row"><span class="lbl" data-i18n="fw">Firmware</span><span class="val" id="v-fw">detecting...</span></div>
   <div class="row"><span class="lbl" data-i18n="support">Support</span><span class="val" id="v-sup">&mdash;</span></div>
   <div class="row"><span class="lbl" data-i18n="status">Status</span><span class="val" id="v-st">detecting firmware...</span></div>
   <div class="row"><span class="lbl" data-i18n="cache">Cache</span><span class="val" id="v-cache">&mdash;</span></div>
   <hr>
-
-  <div id="picker">
-    <div class="ptitle" id="picker-title">Ready</div>
-    <div class="btns" id="btn-container"></div>
-  </div>
   <div id="note"></div>
+  <div class="brand"><span class="hand">exotic-devx</span>&nbsp;| 9.XX - 14.05</div>
 </div>
 <div id="tip"><span class="tip-text">note: delete cookies and data web for working :)</span></div>
 
