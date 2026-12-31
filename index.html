@@ -12,7 +12,8 @@ body{
   color:#f5f5f7;
   font:14px/1.5 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
-  display:flex;align-items:center;justify-content:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 0;
 }
 #w{
   width:calc(100% - 32px);max-width:440px;
@@ -89,6 +90,45 @@ hr{
 
 #note{margin-top:14px;font-size:11px;color:#6f6b7a;min-height:16px;text-align:center}
 
+/* status values fade between colours instead of snapping */
+.val{-webkit-transition:color .35s ease,text-shadow .35s ease;transition:color .35s ease,text-shadow .35s ease}
+
+/* focused button: soft purple halo that breathes (opacity only, GPU friendly) */
+.btn{position:relative}
+.btn:focus::after{
+  content:"";position:absolute;top:-7px;left:-7px;right:-7px;bottom:-7px;
+  border-radius:999px;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(168,85,247,.42),rgba(168,85,247,0) 70%);
+  -webkit-animation:halo 2.4s ease-in-out infinite;animation:halo 2.4s ease-in-out infinite;
+}
+
+/* footer note under the panel */
+#tip{
+  position:relative;overflow:hidden;
+  width:calc(100% - 32px);max-width:440px;margin:18px auto 0;
+  text-align:center;font:600 12px/1.4 Menlo,Consolas,"Courier New",monospace;
+  letter-spacing:.04em;color:#d8b4fe;
+  text-shadow:0 0 8px rgba(168,85,247,.7),0 0 18px rgba(168,85,247,.35);
+  -webkit-animation:rowIn .6s ease-out .5s both;animation:rowIn .6s ease-out .5s both;
+}
+/* left-to-right glow sweep: a moving light band, transform only */
+#tip::after{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:40%;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));
+  -webkit-transform:translateX(-100%);transform:translateX(-100%);
+  -webkit-animation:sweep 3s ease-in-out 1s infinite;animation:sweep 3s ease-in-out 1s infinite;
+  pointer-events:none;
+}
+
+@-webkit-keyframes halo{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes halo{0%,100%{opacity:.55}50%{opacity:1}}
+@-webkit-keyframes sweep{from{-webkit-transform:translateX(-100%);transform:translateX(-100%)}to{-webkit-transform:translateX(260%);transform:translateX(260%)}}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{-webkit-animation:none!important;animation:none!important;-webkit-transition:none!important;transition:none!important}
+}
+
 html[dir="rtl"] .lbl{white-space:normal}
 
 @-webkit-keyframes cardIn{from{opacity:0;-webkit-transform:translateY(10px);transform:translateY(10px)}to{opacity:1;-webkit-transform:none;transform:none}}
@@ -112,6 +152,7 @@ html[dir="rtl"] .lbl{white-space:normal}
   </div>
   <div id="note"></div>
 </div>
+<div id="tip">note: delete cookies and data web for working :)</div>
 
 <script>
 /* exotic-devx | English-only UI strings (always English, regardless of browser locale). */
