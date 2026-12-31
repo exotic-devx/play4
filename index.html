@@ -102,28 +102,30 @@ hr{
   -webkit-animation:halo 2.4s ease-in-out infinite;animation:halo 2.4s ease-in-out infinite;
 }
 
-/* footer note under the panel */
+/* footer note under the panel: the box itself stays plain, only the text shines */
 #tip{
-  position:relative;overflow:hidden;
   width:calc(100% - 32px);max-width:440px;margin:18px auto 0;
   text-align:center;font:600 12px/1.4 Menlo,Consolas,"Courier New",monospace;
   letter-spacing:.04em;color:#d8b4fe;
-  text-shadow:0 0 8px rgba(168,85,247,.7),0 0 18px rgba(168,85,247,.35);
+  text-shadow:0 0 8px rgba(168,85,247,.6),0 0 16px rgba(168,85,247,.3);
   -webkit-animation:rowIn .6s ease-out .5s both;animation:rowIn .6s ease-out .5s both;
 }
-/* left-to-right glow sweep: a moving light band, transform only */
-#tip::after{
-  content:"";position:absolute;top:0;bottom:0;left:0;width:40%;
-  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));
-  -webkit-transform:translateX(-100%);transform:translateX(-100%);
-  -webkit-animation:sweep 3s ease-in-out 1s infinite;animation:sweep 3s ease-in-out 1s infinite;
-  pointer-events:none;
+/* left-to-right sheen painted only inside the glyphs: a moving gradient
+   clipped to the text (background-position animation, small element only) */
+.tip-text{
+  display:inline-block;
+  background-image:linear-gradient(90deg,#d8b4fe 0%,#d8b4fe 42%,#ffffff 50%,#d8b4fe 58%,#d8b4fe 100%);
+  background-size:300% 100%;
+  background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  -webkit-animation:textSheen 3s ease-in-out 1s infinite;animation:textSheen 3s ease-in-out 1s infinite;
 }
 
 @-webkit-keyframes halo{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes halo{0%,100%{opacity:.55}50%{opacity:1}}
-@-webkit-keyframes sweep{from{-webkit-transform:translateX(-100%);transform:translateX(-100%)}to{-webkit-transform:translateX(260%);transform:translateX(260%)}}
-@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@-webkit-keyframes textSheen{from{background-position:100% 0}to{background-position:0% 0}}
+@keyframes textSheen{from{background-position:100% 0}to{background-position:0% 0}}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{-webkit-animation:none!important;animation:none!important;-webkit-transition:none!important;transition:none!important}
@@ -152,7 +154,7 @@ html[dir="rtl"] .lbl{white-space:normal}
   </div>
   <div id="note"></div>
 </div>
-<div id="tip">note: delete cookies and data web for working :)</div>
+<div id="tip"><span class="tip-text">note: delete cookies and data web for working :)</span></div>
 
 <script>
 /* exotic-devx | English-only UI strings (always English, regardless of browser locale). */
