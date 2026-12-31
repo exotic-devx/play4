@@ -6,58 +6,58 @@
 <meta http-equiv="refresh" content="5; url=./">
 <title>404 — exotic-devx</title>
 <style>
-  :root{
-    --bg:#000;
-    --card:#06000c;
-    --line:#a855f7;
-    --fg:#fff;
-    --mut:#b89fd6;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    min-height:100vh;
-    background:var(--bg);
-    background-image:radial-gradient(ellipse at 50% 20%,rgba(168,85,247,.12),#000 62%);
-    color:var(--fg);
-    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-    -webkit-font-smoothing:antialiased;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:24px 16px;
-    text-align:center;
-  }
-  .card{
-    width:min(92vw,380px);
-    background:var(--card);
-    border:1px solid var(--line);
-    box-shadow:0 0 30px rgba(168,85,247,.28),inset 0 0 24px rgba(168,85,247,.08);
-    border-radius:30px;
-    padding:22px;
-  }
-  .brandrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 10px}
-  .wordmark{font-size:15px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-    color:#fff;text-shadow:0 0 10px rgba(255,255,255,.8),0 0 24px rgba(168,85,247,.6)}
-  .err{
-    font-family:ui-monospace,Menlo,Consolas,monospace;
-    font-size:44px;font-weight:700;letter-spacing:.02em;line-height:1;
-    color:#fff;text-shadow:0 0 14px rgba(255,255,255,.85),0 0 34px rgba(168,85,247,.55);
-  }
-  .msg{font-size:15px;font-weight:600;margin:12px 0 4px;
-    color:#fff;text-shadow:0 0 10px rgba(255,255,255,.6)}
-  .subtext{font-size:12px;color:var(--mut);margin:0;line-height:1.45;
-    text-shadow:0 0 8px rgba(168,85,247,.4)}
-  .btn{
-    display:block;width:100%;height:46px;line-height:44px;border-radius:999px;
-    font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;
-    margin-top:16px;background:#fff;color:#000;border:1px solid transparent;
-    box-shadow:0 0 18px rgba(255,255,255,.55),0 0 36px rgba(168,85,247,.3);
-  }
-  .btn:hover{background:#f5eaff;
-    box-shadow:0 0 26px rgba(255,255,255,.85),0 0 50px rgba(168,85,247,.55)}
-  .btn:focus-visible{outline:2px solid #c084fc;outline-offset:2px;
-    box-shadow:0 0 24px rgba(168,85,247,.8)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:#000;
+  background-image:radial-gradient(ellipse 90% 55% at 50% 10%,rgba(168,85,247,.16),rgba(0,0,0,0) 70%);
+  color:#f5f5f7;
+  font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px 16px;text-align:center;
+}
+.card{
+  width:min(92vw,380px);
+  padding:30px 24px 26px;
+  background:#0b0b0e;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:28px;
+  box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 36px rgba(168,85,247,.14);
+  -webkit-animation:cardIn .45s ease-out both;
+  animation:cardIn .45s ease-out both;
+}
+.brandrow{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 18px}
+.brandrow::before{
+  content:"";width:8px;height:8px;border-radius:50%;
+  background:#a855f7;box-shadow:0 0 10px rgba(168,85,247,.9);
+}
+.wordmark{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.err{
+  font-family:Menlo,Consolas,"Courier New",monospace;
+  font-size:52px;font-weight:700;letter-spacing:.02em;line-height:1;
+  color:#fff;
+  text-shadow:0 0 22px rgba(168,85,247,.55);
+  -webkit-animation:rowIn .45s ease-out .1s both;
+  animation:rowIn .45s ease-out .1s both;
+}
+.msg{font-size:15px;font-weight:600;margin:16px 0 6px;color:#f5f5f7}
+.subtext{font-size:12px;color:#8e8a99;line-height:1.5}
+.btn{
+  display:block;width:100%;height:50px;line-height:50px;border-radius:999px;
+  font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;margin-top:20px;
+  background:#fff;color:#000;border:1px solid transparent;
+  -webkit-transition:background-color .15s ease,box-shadow .15s ease;
+  transition:background-color .15s ease,box-shadow .15s ease;
+}
+.btn:hover{background:#ececf1}
+.btn:focus{outline:none;box-shadow:0 0 0 2px #0b0b0e,0 0 0 4px #a855f7,0 0 20px rgba(168,85,247,.45)}
+@-webkit-keyframes cardIn{from{opacity:0;-webkit-transform:translateY(10px);transform:translateY(10px)}to{opacity:1;-webkit-transform:none;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@-webkit-keyframes rowIn{from{opacity:0;-webkit-transform:translateY(6px);transform:translateY(6px)}to{opacity:1;-webkit-transform:none;transform:none}}
+@keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
