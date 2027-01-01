@@ -7,133 +7,77 @@
     <style>
 @font-face{font-family:"PixelLetters";src:url("fonts/Pixellettersfull-BnJ5.ttf") format("truetype");font-display:swap}
 @font-face{font-family:"OGYIGO";src:url("fonts/OGYIGO.ttf") format("truetype");font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#000;color:#f5f5f7;font-family:"PixelLetters",sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(168,85,247,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,.07) 1px,transparent 1px);
+  background-size:24px 24px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px)}
+.hand{font-family:"OGYIGO",cursive;font-weight:normal}
+@keyframes blink{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
+@keyframes sheen{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.35}95%{opacity:1}97%{opacity:.5}}
+@keyframes tileIn{0%{opacity:0;transform:translate(0,24px)}100%{opacity:1;transform:none}}
+@keyframes popIn{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
+@keyframes fadeUp{0%{opacity:0;transform:translate(0,12px)}100%{opacity:1;transform:none}}
+@keyframes glitch{0%,86%,100%{transform:none;text-shadow:4px 0 0 #a855f7,-4px 0 0 #3b0764}
+  88%{transform:translate(-6px,0);text-shadow:-6px 0 0 #a855f7,6px 0 0 #3b0764}
+  90%{transform:translate(4px,2px);text-shadow:6px 0 0 #a855f7,-4px 0 0 #3b0764}
+  92%{transform:none;text-shadow:4px 0 0 #a855f7,-4px 0 0 #3b0764}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { min-height: 100%; background: #050507; color: #f5f5f7;
-  background-image: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(168,85,247,.18), rgba(0,0,0,0) 72%);
-  font: 21px/1.5 "PixelLetters", sans-serif;
-  font-variation-settings: 'CAPH' 100;
-  -webkit-font-smoothing: antialiased; }
-
-/* top pill with the version */
-#brand {
-  position: fixed; top: 16px; left: 50%;
-  -webkit-transform: translateX(-50%); transform: translateX(-50%);
-  z-index: 2; white-space: nowrap;
-  height: 34px; padding: 0 16px;
-  display: flex; align-items: center; gap: 8px;
-  background: #0b0b0e; border: 1px solid rgba(255,255,255,.07); border-radius: 999px;
-  font-size: 17px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #fff;
-}
-.hand { font-family: "OGYIGO", cursive; text-transform: none; letter-spacing: 0; font-size: 29px; }
-#brand::before { content: ""; width: 7px; height: 7px; border-radius: 50%;
-  background: #a855f7; box-shadow: 0 0 9px rgba(168,85,247,.9); }
-
-/* spinner while the loader runs */
-#spin {
-  position: fixed; top: 50%; left: 50%;
-  width: 56px; height: 56px; margin: -28px 0 0 -28px;
-  border: 3px solid rgba(255,255,255,.08); border-top-color: #a855f7; border-radius: 50%;
-  box-shadow: 0 0 18px rgba(168,85,247,.35);
-  -webkit-animation: spin .9s linear infinite; animation: spin .9s linear infinite;
-}
-
-/* error message as a small card */
-#msg {
-  position: fixed; top: 50%; left: 50%;
-  -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%);
-  width: min(88vw, 460px); padding: 18px 22px;
-  background: #0b0b0e; border: 1px solid rgba(168,85,247,.35); border-radius: 22px;
-  box-shadow: 0 0 30px rgba(168,85,247,.15);
-  text-align: center; font-size: 18px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
-  color: #e9d5ff; display: none;
-}
-
-/* success screen */
-#success {
-  position: fixed; top: 50%; left: 50%;
-  -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%);
-  display: none; flex-direction: column; align-items: center; gap: 18px;
-  text-align: center; padding: 0 24px; width: 100%;
-}
-#success-check {
-  width: 120px; height: 120px;
-  background: #a855f7;
-  clip-path: polygon(24px 0px,96px 0px,96px 8px,104px 8px,104px 16px,112px 16px,112px 24px,120px 24px,120px 96px,112px 96px,112px 104px,104px 104px,104px 112px,96px 112px,96px 120px,24px 120px,24px 112px,16px 112px,16px 104px,8px 104px,8px 96px,0px 96px,0px 24px,8px 24px,8px 16px,16px 16px,16px 8px,24px 8px);
-  display: flex; align-items: center; justify-content: center;
-  -webkit-animation: popIn .4s cubic-bezier(.2,.9,.3,1.2) both;
-  animation: popIn .4s cubic-bezier(.2,.9,.3,1.2) both;
-}
-#success-glow { filter: drop-shadow(0 0 14px rgba(168,85,247,.6)); }
-#success-check .pixtick {
-  display: grid; grid-template-columns: repeat(9, 9px); grid-template-rows: repeat(7, 9px); gap: 3px;
-}
-#success-check .pixtick i { display: block; background: transparent; }
-#success-check .pixtick i.on { background: #fff; box-shadow: 0 0 6px rgba(255,255,255,.55); }
-#success-label {
-  font-size: 29px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-  color: #fff;
-  /* No animation delay (see note above): the label fades in from frame one. */
-  -webkit-animation: fadeUp .4s ease both; animation: fadeUp .4s ease both;
-}
-#success-sub {
-  font-size: 16px; letter-spacing: .18em; text-transform: uppercase; color: #8e8a99;
-  -webkit-animation: fadeUp .4s ease .1s both; animation: fadeUp .4s ease .1s both;
-}
-
-#wrap { padding: 0; }
-#state, #out { display: none; }
-
-body.done  #spin,
-body.fail  #spin  { display: none; }
-
-body.done  #success { display: flex; }
-body.fail  #msg     { display: block; }
-
-body.log   #spin,
-body.log   #msg,
-body.log   #success { display: none; }
-body.log   #wrap    { padding: 72px 16px 18px; }
-body.log   #state   { display: inline-block; font-size: 17px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-  color: #fff; background: #131318; border: 1px solid rgba(255,255,255,.07); border-radius: 999px; padding: 7px 14px; margin: 0 0 12px 4px; }
-body.log   #out     { display: block; white-space: pre-wrap;
-  font: 12px/1.6 Menlo, Consolas, "Courier New", monospace; color: #e5e5ea;
-  background: #0b0b0e; border: 1px solid rgba(255,255,255,.07); border-radius: 24px;
-  padding: 18px; height: calc(100vh - 130px); overflow: auto; }
-
-.ok   { color: #fff; }
-.bad  { color: #e9d5ff; }
-.warn { color: #c084fc; }
-code  { color: #fff; background: #1a1a20; border-radius: 6px; padding: 2px 6px; }
-
-@-webkit-keyframes spin { to { -webkit-transform: rotate(360deg); transform: rotate(360deg); } }
-@keyframes spin { to { transform: rotate(360deg); } }
-@-webkit-keyframes popIn { from { opacity: 0; -webkit-transform: scale(.4); transform: scale(.4); } to { opacity: 1; -webkit-transform: scale(1); transform: scale(1); } }
-@keyframes popIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
-@-webkit-keyframes drawCheck { to { stroke-dashoffset: 0; } }
-@keyframes drawCheck { to { stroke-dashoffset: 0; } }
-@-webkit-keyframes fadeUp { from { opacity: 0; -webkit-transform: translateY(10px); transform: translateY(10px); } to { opacity: 1; -webkit-transform: none; transform: none; } }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{-webkit-animation:none!important;animation:none!important}
-}
+body{overflow:hidden}
+#stage{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:0 24px}
+#spin{display:grid;grid-template-columns:repeat(5,14px);grid-template-rows:repeat(5,14px);gap:6px;
+  filter:drop-shadow(0 0 10px rgba(168,85,247,.7))}
+#spin i{display:block;background:#fff;animation:chase 1.6s steps(4,end) infinite}
+#spin i.off{background:transparent;animation:none}
+@keyframes chase{0%{opacity:1}25%{opacity:.15}100%{opacity:.15}}
+#msg{font-size:34px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-align:center;text-shadow:0 0 14px rgba(168,85,247,.7)}
+body.fail #msg{animation:glitch 2.4s steps(1,end) infinite}
+#restart{display:none;font-size:26px;letter-spacing:.2em;text-transform:uppercase;color:#d8b4fe;text-align:center;text-shadow:0 0 12px rgba(168,85,247,.8)}
+body.fail #restart{display:block}
+#success{display:none;flex-direction:column;align-items:center;gap:30px;text-align:center}
+#success-glow{filter:drop-shadow(0 0 16px rgba(168,85,247,.6))}
+#success-check{width:140px;height:140px;background:#a855f7;display:flex;align-items:center;justify-content:center;
+  clip-path:polygon(24px 0,116px 0,116px 8px,124px 8px,124px 16px,132px 16px,132px 24px,140px 24px,140px 116px,132px 116px,132px 124px,124px 124px,124px 132px,116px 132px,116px 140px,24px 140px,24px 132px,16px 132px,16px 124px,8px 124px,8px 116px,0 116px,0 24px,8px 24px,8px 16px,16px 16px,16px 8px,24px 8px);
+  animation:popIn .4s steps(4,end) both}
+.pixtick{display:grid;grid-template-columns:repeat(9,9px);grid-template-rows:repeat(7,9px);gap:3px}
+.pixtick i{display:block;background:transparent}
+.pixtick i.on{background:#fff;box-shadow:0 0 6px rgba(255,255,255,.55)}
+#success-label{font-size:40px;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 0 14px rgba(168,85,247,.7);animation:fadeUp .4s steps(4,end) both}
+#wrap{display:none;width:min(88vw,820px)}
+#state{background:#a855f7;color:#fff;font-size:22px;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px}
+#out{font-family:Menlo,Consolas,"Courier New",monospace;font-size:16px;line-height:1.7;color:#e9d5ff;background:#0b0b0e;
+  border:3px solid #a855f7;padding:18px;white-space:pre-wrap;min-height:300px;box-shadow:0 0 30px rgba(168,85,247,.35)}
+#out::after{content:"";display:inline-block;width:10px;height:18px;margin-left:4px;vertical-align:-3px;background:#fff;animation:blink 1s steps(1,end) infinite}
+#brand{position:fixed;left:0;right:0;bottom:26px;z-index:2;text-align:center;font-size:30px;color:#fff;
+  text-shadow:0 0 6px #a855f7,0 0 20px rgba(168,85,247,.85);animation:flick 5s steps(1,end) infinite}
+#brand .hand{font-size:34px}
+body.done #spin,body.done #msg,body.log #spin,body.log #msg,body.log #success,body.fail #spin,body.fail #success{display:none}
+body.done #success{display:flex}
+body.log #wrap{display:block}
+body.log #brand{bottom:12px}
+#loading{font-size:34px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-align:center;text-shadow:0 0 14px rgba(168,85,247,.7)}
+#msg:empty{display:none}
+body.done #loading,body.log #loading,body.fail #loading{display:none}
 </style>
   </head>
   <body>
-
-    <div id="spin"></div>
-    <div id="msg" data-i18n="restart_console">Restart your console</div>
-
-    <div id="success">
-      <div id="success-glow"><div id="success-check"><div class="pixtick" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
-      <div id="success-label" data-i18n="jb_success">Jailbreak Successful</div>
-    </div>
-
-    <div id="wrap"><div id="state"></div><div id="out"></div></div>
-    <div id="brand"><span class="hand">exotic-devx</span> | 9.XX - 14.05</div>
-
-    <script>
+<div id="stage">
+  <div id="spin"><i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.10s"></i><i style="animation-delay:-0.20s"></i><i style="animation-delay:-0.30s"></i><i style="animation-delay:-0.40s"></i><i style="animation-delay:-1.50s"></i><i class="off"></i><i class="off"></i><i class="off"></i><i style="animation-delay:-0.50s"></i><i style="animation-delay:-1.40s"></i><i class="off"></i><i class="off"></i><i class="off"></i><i style="animation-delay:-0.60s"></i><i style="animation-delay:-1.30s"></i><i class="off"></i><i class="off"></i><i class="off"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-1.20s"></i><i style="animation-delay:-1.10s"></i><i style="animation-delay:-1.00s"></i><i style="animation-delay:-0.90s"></i><i style="animation-delay:-0.80s"></i></div>
+  <div id="loading">Loading jailbreak...</div>
+  <div id="msg"></div>
+  <div id="restart" data-i18n="restart_console">Restart your console</div>
+  <div id="success">
+    <div id="success-glow"><div id="success-check"><div class="pixtick" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    <div id="success-label" data-i18n="jb_success">Jailbreak Successful</div>
+  </div>
+  <div id="wrap"><div id="state"></div><div id="out"></div></div>
+</div>
+<div id="brand"><span class="hand">exotic-devx</span> | 9.XX - 14.05</div>
+<script>
 /* exotic-devx | English-only UI strings (always English, regardless of browser locale). */
 (function(w){
   var S={fw:"Firmware",support:"Support",status:"Status",cache:"Cache",language:"Language",
