@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="refresh" content="5; url=./">
+<title>404 — exotic-devx</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000}
+  body{
+    background-image:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(168,85,247,.16),rgba(0,0,0,0) 70%);
+    color:#f5f5f7;
+    font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px 16px;text-align:center;
+  }
+  .card{
+    width:min(92vw,400px);
+    padding:30px 26px 26px;
+    background:#0b0b0e;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:28px;
+    box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 36px rgba(168,85,247,.14);
+    -webkit-animation:cardIn .45s ease-out both;animation:cardIn .45s ease-out both;
+  }
+  .brandrow{display:flex;align-items:center;justify-content:center;gap:9px;margin:22px 0 0}
+  .brandrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#a855f7;box-shadow:0 0 10px rgba(168,85,247,.9)}
+  .wordmark{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+  .err{
+    font-family:Menlo,Consolas,"Courier New",monospace;
+    font-size:64px;font-weight:700;letter-spacing:.04em;line-height:1;color:#fff;
+    text-shadow:0 0 22px rgba(168,85,247,.55);
+    -webkit-animation:rowIn .45s ease-out .1s both;animation:rowIn .45s ease-out .1s both;
+  }
+  .rule{height:1px;margin:18px auto 16px;width:72%;background:linear-gradient(90deg,rgba(168,85,247,0),rgba(168,85,247,.6),rgba(168,85,247,0))}
+  .msg{font-size:15px;font-weight:600;color:#f5f5f7}
+  .subtext{font-size:12px;color:#8e8a99;line-height:1.5;margin-top:8px}
+  .track{height:4px;margin:18px 0 0;border-radius:999px;background:#1a1a20;overflow:hidden}
+  .track span{
+    display:block;height:100%;width:100%;border-radius:999px;background:#a855f7;
+    -webkit-transform-origin:0 50%;transform-origin:0 50%;
+    -webkit-animation:drain 5s linear both;animation:drain 5s linear both;
+  }
+  .actions{display:flex;gap:10px;margin-top:20px}
+  .btn{
+    flex:1;display:block;height:50px;line-height:50px;border-radius:999px;
+    font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    text-decoration:none;cursor:pointer;border:1px solid transparent;
+    -webkit-transition:background-color .15s ease,box-shadow .15s ease;transition:background-color .15s ease,box-shadow .15s ease;
+  }
+  .btn.primary{background:#fff;color:#000}
+  .btn.primary:hover{background:#ececf1}
+  .btn.ghost{background:transparent;color:#fff;border-color:rgba(168,85,247,.5);background-color:transparent;cursor:pointer;font-family:inherit}
+  .btn.ghost:hover{background:rgba(168,85,247,.12);border-color:#a855f7}
+  .btn:focus{outline:none;box-shadow:0 0 0 2px #0b0b0e,0 0 0 4px #a855f7,0 0 20px rgba(168,85,247,.45)}
+  @-webkit-keyframes cardIn{from{opacity:0;-webkit-transform:translateY(10px);transform:translateY(10px)}to{opacity:1;-webkit-transform:none;transform:none}}
+  @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @-webkit-keyframes rowIn{from{opacity:0;-webkit-transform:translateY(6px);transform:translateY(6px)}to{opacity:1;-webkit-transform:none;transform:none}}
+  @keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @-webkit-keyframes drain{from{-webkit-transform:scaleX(1);transform:scaleX(1)}to{-webkit-transform:scaleX(0);transform:scaleX(0)}}
+  @keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+  @media (prefers-reduced-motion:reduce){*{-webkit-animation:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="err">404</div>
+    <div class="rule"></div>
+    <div class="msg">Page not found</div>
+    <div class="subtext">Redirecting home in <span id="t">5</span> seconds</div>
+    <div class="track"><span></span></div>
+    <div class="actions">
+      <button class="btn ghost" type="button" onclick="history.back()">Go back</button>
+      <a class="btn primary" id="home" href="home.html">Home</a>
+    </div>
+    <div class="brandrow"><div class="wordmark">exotic-devx</div></div>
+  </div>
+  
+  
+<script>
+
+/* PREVIEW ONLY: countdown back to the home preview. */
+(function () {
+  var n = 5, t = document.getElementById("t");
+  var iv = setInterval(function () {
+    n--;
+    if (t) t.textContent = n;
+    if (n <= 0) { clearInterval(iv); location.replace("home.html"); }
+  }, 1000);
+})();
+
+</script>
+</body>
+</html>
