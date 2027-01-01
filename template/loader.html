@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>exotic-devx</title>
+    <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; background: #050507; color: #f5f5f7;
+  background-image: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(168,85,247,.18), rgba(0,0,0,0) 72%);
+  font: 14px/1.5 "census-variable", sans-serif;
+  font-variation-settings: 'CAPH' 100;
+  -webkit-font-smoothing: antialiased; }
+
+/* top pill with the version */
+#brand {
+  position: fixed; top: 16px; left: 50%;
+  -webkit-transform: translateX(-50%); transform: translateX(-50%);
+  z-index: 2; white-space: nowrap;
+  height: 34px; padding: 0 16px;
+  display: flex; align-items: center; gap: 8px;
+  background: #0b0b0e; border: 1px solid rgba(255,255,255,.07); border-radius: 999px;
+  font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #fff;
+}
+#brand::before { content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: #a855f7; box-shadow: 0 0 9px rgba(168,85,247,.9); }
+
+/* spinner while the loader runs */
+#spin {
+  position: fixed; top: 50%; left: 50%;
+  width: 56px; height: 56px; margin: -28px 0 0 -28px;
+  border: 3px solid rgba(255,255,255,.08); border-top-color: #a855f7; border-radius: 50%;
+  box-shadow: 0 0 18px rgba(168,85,247,.35);
+  -webkit-animation: spin .9s linear infinite; animation: spin .9s linear infinite;
+}
+
+/* error message as a small card */
+#msg {
+  position: fixed; top: 50%; left: 50%;
+  -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%);
+  width: min(88vw, 460px); padding: 18px 22px;
+  background: #0b0b0e; border: 1px solid rgba(168,85,247,.35); border-radius: 22px;
+  box-shadow: 0 0 30px rgba(168,85,247,.15);
+  text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: #e9d5ff; display: none;
+}
+
+/* success screen */
+#success {
+  position: fixed; top: 50%; left: 50%;
+  -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%);
+  display: none; flex-direction: column; align-items: center; gap: 18px;
+  text-align: center; padding: 0 24px; width: 100%;
+}
+#success-check {
+  width: 84px; height: 84px; border-radius: 26px;
+  background: #a855f7;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 0 34px rgba(168,85,247,.5);
+  display: flex; align-items: center; justify-content: center;
+  -webkit-animation: popIn .4s cubic-bezier(.2,.9,.3,1.2) both;
+  animation: popIn .4s cubic-bezier(.2,.9,.3,1.2) both;
+}
+#success-check svg {
+  width: 40px; height: 40px; stroke: #fff; stroke-width: 3.5;
+  stroke-linecap: round; stroke-linejoin: round; fill: none;
+}
+#success-check svg polyline {
+  stroke-dasharray: 50; stroke-dashoffset: 50;
+  /* No delay: the checkmark must draw from the first frame, like the square
+     pop and the label. A delayed draw let the payload launch tear down the
+     WebProcess before the check had started, leaving an empty square. */
+  -webkit-animation: drawCheck .35s ease both; animation: drawCheck .35s ease both;
+}
+#success-label {
+  font-size: 20px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: #fff;
+  /* No animation delay (see note above): the label fades in from frame one. */
+  -webkit-animation: fadeUp .4s ease both; animation: fadeUp .4s ease both;
+}
+#success-sub {
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #8e8a99;
+  -webkit-animation: fadeUp .4s ease .1s both; animation: fadeUp .4s ease .1s both;
+}
+
+#wrap { padding: 0; }
+#state, #out { display: none; }
+
+body.done  #spin,
+body.fail  #spin  { display: none; }
+
+body.done  #success { display: flex; }
+body.fail  #msg     { display: block; }
+
+body.log   #spin,
+body.log   #msg,
+body.log   #success { display: none; }
+body.log   #wrap    { padding: 72px 16px 18px; }
+body.log   #state   { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: #fff; background: #131318; border: 1px solid rgba(255,255,255,.07); border-radius: 999px; padding: 7px 14px; margin: 0 0 12px 4px; }
+body.log   #out     { display: block; white-space: pre-wrap;
+  font: 12px/1.6 Menlo, Consolas, "Courier New", monospace; color: #e5e5ea;
+  background: #0b0b0e; border: 1px solid rgba(255,255,255,.07); border-radius: 24px;
+  padding: 18px; height: calc(100vh - 130px); overflow: auto; }
+
+.ok   { color: #fff; }
+.bad  { color: #e9d5ff; }
+.warn { color: #c084fc; }
+code  { color: #fff; background: #1a1a20; border-radius: 6px; padding: 2px 6px; }
+
+@-webkit-keyframes spin { to { -webkit-transform: rotate(360deg); transform: rotate(360deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@-webkit-keyframes popIn { from { opacity: 0; -webkit-transform: scale(.4); transform: scale(.4); } to { opacity: 1; -webkit-transform: scale(1); transform: scale(1); } }
+@keyframes popIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@-webkit-keyframes drawCheck { to { stroke-dashoffset: 0; } }
+@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+@-webkit-keyframes fadeUp { from { opacity: 0; -webkit-transform: translateY(10px); transform: translateY(10px); } to { opacity: 1; -webkit-transform: none; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{-webkit-animation:none!important;animation:none!important}
+}
+</style>
+  </head>
+  <body>
+
+    <div id="spin"></div>
+    <div id="msg" data-i18n="restart_console">Restart your console</div>
+
+    <div id="success">
+      <div id="success-check">
+        <svg viewBox="0 0 24 24">
+          <polyline points="4,13 9,18 20,7" />
+        </svg>
+      </div>
+      <div id="success-label" data-i18n="jb_success">Jailbreak Successful</div>
+    </div>
+
+    <div id="wrap"><div id="state"></div><div id="out"></div></div>
+    <div id="brand">exotic-devx | 9.XX - 14.05</div>
+
+    <script>
+/* exotic-devx | English-only UI strings (always English, regardless of browser locale). */
+(function(w){
+  var S={fw:"Firmware",support:"Support",status:"Status",cache:"Cache",language:"Language",
+    detecting:"detecting...",detecting_fw:"detecting firmware...",not_ps4:"Not a PS4",
+    supported:"Supported",not_supported:"Not supported",
+    cache_cached:"cached -- offline ready",
+    cache_unavailable:"cache unavailable -- reconnect and reload",
+    cache_updated:"update downloaded",cache_downloading:"caching for offline...",
+    cache_progress:"caching {n}%",cache_checking:"checking cache...",
+    cache_unsupported:"offline caching not supported",
+    update_ready:"Update Ready",cache_updated_title:"Cache Updated",
+    reload_page:"Reload Page",unsupported_fw:"Unsupported firmware",
+    unsupported_title:"Unsupported ({fw})",run_anyway:"Run Anyway",ready:"Ready",
+    choose_payload:"Choose Payload (Press X)",goldhen:"GoldHEN",hen:"HEN",
+    loading:"Loading jailbreak...",restart_console:"Restart your console",
+    jb_success:"Jailbreak Successful",
+    jb_failed:"Jailbreak failed -- restart your console and try again",
+    loader_error:"Loader files unavailable. Reconnect Wi-Fi and reload index.html to refresh the cache."};
+  function t(k,v){var s=S[k]!=null?S[k]:k;if(v){for(var p in v)if(Object.prototype.hasOwnProperty.call(v,p))s=s.replace("{"+p+"}",v[p]);}return s;}
+  function apply(){var e=document.querySelectorAll("[data-i18n]"),i;for(i=0;i<e.length;i++){var k=e[i].getAttribute("data-i18n");if(S[k]!=null)e[i].textContent=S[k];}
+    e=document.querySelectorAll("[data-i18n-title]");for(i=0;i<e.length;i++){var tk=e[i].getAttribute("data-i18n-title");if(S[tk]!=null)e[i].title=S[tk];}
+    document.documentElement.lang="en";document.documentElement.dir="ltr";}
+  w.grLangs={en:S};w.grLang="en";w.grT=t;w.grApply=apply;
+  w.grSetLang=function(){};w.grFillLangSelect=function(){};w.grIsRtl=function(){return false;};
+})(window);
+</script>
+    
+    
+    
+  <script>
+
+/* PREVIEW ONLY: no loader or payload runs here. ?view=done|fail|log shows that state. */
+(function () {
+  if (typeof grApply === "function") grApply();
+  function $(id) { return document.getElementById(id); }
+  var v = (location.search.match(/view=(\w+)/) || [])[1];
+  if (v === "log") {
+    $("state").textContent = "GoldHEN - preview log";
+    $("out").textContent = "[jb] stage 1 ok: firmware 14.05\n[jb] stage 2 ok: kernel r/w\n[jb] loading goldhen.bin ...\n[jb] goldhen 2.4b19.2 started";
+    document.body.className = "log";
+  } else if (v === "fail") {
+    $("msg").textContent = "Loader files unavailable (preview)";
+    document.body.className = "fail";
+  } else if (v === "done") {
+    document.body.className = "done";
+  } else {
+    setTimeout(function () { document.body.className = "done"; }, 2600);
+  }
+  /* click or key anywhere returns to the home preview */
+  document.onclick = function () { location.href = "home.html"; };
+  document.onkeydown = function () { location.href = "home.html"; };
+})();
+
+</script>
+</body>
+</html>

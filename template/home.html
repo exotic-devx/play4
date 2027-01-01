@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>exotic-devx</title>
+<style>
+/* handwritten brand font shipped in fonts/ */
+@font-face{
+  font-family:"OGYIGO";
+  src:url("../fonts/OGYIGO.ttf") format("truetype");
+  font-display:swap;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:#050507;
+  background-image:radial-gradient(ellipse 80% 45% at 50% 0%,rgba(168,85,247,.18),rgba(0,0,0,0) 72%);
+  color:#f5f5f7;
+  font:14px/1.5 "census-variable",sans-serif;
+  font-variation-settings:'CAPH' 100;
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 0;
+}
+
+/* main panel: a rounded device card */
+#w{
+  width:calc(100% - 32px);max-width:520px;
+  padding:22px 22px 20px;
+  background:#0b0b0e;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:32px;
+  box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 40px rgba(168,85,247,.12);
+  -webkit-animation:cardIn .5s ease-out both;animation:cardIn .5s ease-out both;
+}
+
+/* top bar inside the card */
+.brand{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  height:34px;margin:0 auto 18px;padding:0 16px;
+  width:max-content;max-width:100%;
+  border-radius:999px;background:#131318;border:1px solid rgba(255,255,255,.06);
+  font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;
+}
+.brand::before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:#a855f7;box-shadow:0 0 9px rgba(168,85,247,.9);
+}
+.hand{
+  font-family:"OGYIGO","Segoe Script","Bradley Hand",cursive;
+  font-size:22px;font-weight:400;letter-spacing:0;text-transform:none;
+  color:#fff;text-shadow:0 0 10px rgba(255,255,255,.35);
+}
+
+/* status tiles: two per line, label over value */
+.row{
+  display:block;float:left;width:48%;margin:0 4% 10px 0;
+  padding:12px 14px 13px;min-height:62px;
+  background:#131317;border:1px solid rgba(255,255,255,.05);border-radius:18px;
+  -webkit-animation:rowIn .4s ease-out both;animation:rowIn .4s ease-out both;
+}
+.row:nth-of-type(2n+1){margin-right:0}
+.row:nth-of-type(2){-webkit-animation-delay:.06s;animation-delay:.06s}
+.row:nth-of-type(3){-webkit-animation-delay:.12s;animation-delay:.12s}
+.row:nth-of-type(4){-webkit-animation-delay:.18s;animation-delay:.18s}
+.row:nth-of-type(5){-webkit-animation-delay:.24s;animation-delay:.24s}
+.lbl{
+  display:block;color:#8e8a99;font-size:10px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;margin-bottom:6px;
+}
+.val{
+  display:block;font-size:14px;line-height:1.3;color:#e5e5ea;
+  word-break:break-word;
+  -webkit-transition:color .35s ease,text-shadow .35s ease;transition:color .35s ease,text-shadow .35s ease;
+}
+
+hr{
+  clear:both;border:none;height:1px;margin:4px 0 16px;
+  background:linear-gradient(90deg,rgba(168,85,247,0),rgba(168,85,247,.55),rgba(168,85,247,0));
+}
+
+/* status colours: declared after .val so they win */
+.ok{color:#fff}
+.warn{color:#c084fc}
+.err{color:#e9d5ff}
+.dim{color:#6f6b7a}
+
+/* picker: big square-ish buttons */
+#picker{display:none;-webkit-animation:rowIn .4s ease-out both;animation:rowIn .4s ease-out both}
+.ptitle{
+  font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:#8e8a99;margin-bottom:12px;text-align:left;
+}
+.btns{display:flex;gap:10px}
+.btn{
+  flex:1;height:60px;padding:0 14px;border-radius:18px;
+  border:1px solid transparent;
+  background:#fff;color:#000;
+  font:700 14px/1 "census-variable",sans-serif;font-variation-settings:'CAPH' 100;
+  letter-spacing:.08em;text-transform:uppercase;text-align:center;cursor:pointer;
+  -webkit-transition:transform .15s ease,background-color .15s ease,box-shadow .15s ease;
+  transition:transform .15s ease,background-color .15s ease,box-shadow .15s ease;
+}
+.btn:hover:not(:disabled){background:#ececf1}
+.btn:active:not(:disabled){-webkit-transform:scale(.97);transform:scale(.97)}
+.btn.ghost{background:#0b0b0e;color:#fff;border-color:rgba(168,85,247,.5)}
+.btn.ghost:hover:not(:disabled){background:rgba(168,85,247,.12);border-color:#a855f7}
+.btn:focus{
+  outline:none;
+  box-shadow:0 0 0 2px #0b0b0e,0 0 0 4px #a855f7,0 0 20px rgba(168,85,247,.45);
+}
+/* focused button: soft halo that breathes (opacity only) */
+.btn{position:relative}
+.btn:focus::after{
+  content:"";position:absolute;top:-7px;left:-7px;right:-7px;bottom:-7px;
+  border-radius:24px;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(168,85,247,.42),rgba(168,85,247,0) 70%);
+  -webkit-animation:halo 2.4s ease-in-out infinite;animation:halo 2.4s ease-in-out infinite;
+}
+.btn:disabled{
+  background:#1a1a20;color:#55525e;border-color:transparent;
+  cursor:not-allowed;box-shadow:none;
+}
+.btns:after{content:"";display:block;clear:both}
+
+#note{margin-top:14px;font-size:11px;color:#6f6b7a;min-height:16px;text-align:center}
+
+/* footer note under the panel: only the text shines */
+#tip{
+  width:calc(100% - 32px);max-width:520px;margin:18px auto 0;
+  text-align:center;font:600 12px/1.4 "census-variable",sans-serif;font-variation-settings:'CAPH' 100;
+  letter-spacing:.04em;color:#d8b4fe;
+  text-shadow:0 0 8px rgba(168,85,247,.6),0 0 16px rgba(168,85,247,.3);
+  -webkit-animation:rowIn .6s ease-out .5s both;animation:rowIn .6s ease-out .5s both;
+}
+.tip-text{
+  display:inline-block;
+  background-image:linear-gradient(90deg,#d8b4fe 0%,#d8b4fe 42%,#ffffff 50%,#d8b4fe 58%,#d8b4fe 100%);
+  background-size:300% 100%;
+  background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  -webkit-animation:textSheen 3s ease-in-out 1s infinite;animation:textSheen 3s ease-in-out 1s infinite;
+}
+
+html[dir="rtl"] .lbl{white-space:normal}
+
+@-webkit-keyframes cardIn{from{opacity:0;-webkit-transform:translateY(10px);transform:translateY(10px)}to{opacity:1;-webkit-transform:none;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@-webkit-keyframes rowIn{from{opacity:0;-webkit-transform:translateY(6px);transform:translateY(6px)}to{opacity:1;-webkit-transform:none;transform:none}}
+@keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@-webkit-keyframes halo{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes halo{0%,100%{opacity:.55}50%{opacity:1}}
+@-webkit-keyframes textSheen{from{background-position:100% 0}to{background-position:0% 0}}
+@keyframes textSheen{from{background-position:100% 0}to{background-position:0% 0}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{-webkit-animation:none!important;animation:none!important;-webkit-transition:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="w">
+  <div id="picker">
+    <div class="ptitle" id="picker-title">Ready</div>
+    <div class="btns" id="btn-container"></div>
+  </div>
+  <div class="row"><span class="lbl" data-i18n="fw">Firmware</span><span class="val" id="v-fw">detecting...</span></div>
+  <div class="row"><span class="lbl" data-i18n="support">Support</span><span class="val" id="v-sup">&mdash;</span></div>
+  <div class="row"><span class="lbl" data-i18n="status">Status</span><span class="val" id="v-st">detecting firmware...</span></div>
+  <div class="row"><span class="lbl" data-i18n="cache">Cache</span><span class="val" id="v-cache">&mdash;</span></div>
+  <hr>
+  <div id="note"></div>
+  <div class="brand"><span class="hand">exotic-devx</span>&nbsp;| 9.XX - 14.05</div>
+</div>
+<div id="tip"><span class="tip-text">note: delete cookies and data web for working :)</span></div>
+
+<script>
+/* exotic-devx | English-only UI strings (always English, regardless of browser locale). */
+(function(w){
+  var S={fw:"Firmware",support:"Support",status:"Status",cache:"Cache",language:"Language",
+    detecting:"detecting...",detecting_fw:"detecting firmware...",not_ps4:"Not a PS4",
+    supported:"Supported",not_supported:"Not supported",
+    cache_cached:"cached -- offline ready",
+    cache_unavailable:"cache unavailable -- reconnect and reload",
+    cache_updated:"update downloaded",cache_downloading:"caching for offline...",
+    cache_progress:"caching {n}%",cache_checking:"checking cache...",
+    cache_unsupported:"offline caching not supported",
+    update_ready:"Update Ready",cache_updated_title:"Cache Updated",
+    reload_page:"Reload Page",unsupported_fw:"Unsupported firmware",
+    unsupported_title:"Unsupported ({fw})",run_anyway:"Run Anyway",ready:"Ready",
+    choose_payload:"Choose Payload (Press X)",goldhen:"GoldHEN",hen:"HEN",
+    loading:"Loading jailbreak...",restart_console:"Restart your console",
+    jb_success:"Jailbreak Successful",
+    jb_failed:"Jailbreak failed -- restart your console and try again",
+    loader_error:"Loader files unavailable. Reconnect Wi-Fi and reload index.html to refresh the cache."};
+  function t(k,v){var s=S[k]!=null?S[k]:k;if(v){for(var p in v)if(Object.prototype.hasOwnProperty.call(v,p))s=s.replace("{"+p+"}",v[p]);}return s;}
+  function apply(){var e=document.querySelectorAll("[data-i18n]"),i;for(i=0;i<e.length;i++){var k=e[i].getAttribute("data-i18n");if(S[k]!=null)e[i].textContent=S[k];}
+    e=document.querySelectorAll("[data-i18n-title]");for(i=0;i<e.length;i++){var tk=e[i].getAttribute("data-i18n-title");if(S[tk]!=null)e[i].title=S[tk];}
+    document.documentElement.lang="en";document.documentElement.dir="ltr";}
+  w.grLangs={en:S};w.grLang="en";w.grT=t;w.grApply=apply;
+  w.grSetLang=function(){};w.grFillLangSelect=function(){};w.grIsRtl=function(){return false;};
+})(window);
+</script>
+
+
+<script>
+
+/* PREVIEW ONLY: no jailbreak runs here. Shows the home screen as it would look. */
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function set(id, t, c) { var e = $(id); if (e) { e.textContent = t; e.className = "val" + (c ? " " + c : ""); } }
+  set("v-fw", "14.05 (preview)", "ok");
+  set("v-sup", "Supported", "ok");
+  set("v-st", "Ready", "ok");
+  set("v-cache", "preview -- nothing cached", "dim");
+  if ($("picker-title")) $("picker-title").textContent = "Choose Payload (Press X)";
+  var box = $("btn-container");
+  if (box) {
+    box.innerHTML = "";
+    var gh = document.createElement("button");
+    gh.className = "btn"; gh.textContent = "GoldHEN";
+    gh.onclick = function () { location.href = "loader.html"; };
+    var hen = document.createElement("button");
+    hen.className = "btn ghost"; hen.textContent = "HEN";
+    hen.onclick = function () { location.href = "loader.html?view=log"; };
+    box.appendChild(gh); box.appendChild(hen);
+    if ($("picker")) $("picker").style.display = "block";
+    gh.focus();
+  }
+  if ($("note")) $("note").textContent = "Preview: nothing is run. The buttons only open the loader preview.";
+  if (typeof grApply === "function") grApply();
+})();
+
+</script>
+</body>
+</html>
