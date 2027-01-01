@@ -307,8 +307,9 @@ html[dir="rtl"] .lbl{white-space:normal}
             /* ── HEN (only reachable by navigating right / sliding pad) ── */
             var btnHen = document.createElement("button");
             btnHen.className = "btn ghost";
-            btnHen.textContent = "HEN";
+            btnHen.textContent = "Not available for now";
             btnHen.setAttribute("tabindex", "2");
+            btnHen.disabled = true;
             btnHen.onclick = function () { go("hen"); };
 
             container.appendChild(btnGH);

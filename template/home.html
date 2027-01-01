@@ -218,8 +218,8 @@ html[dir="rtl"] .lbl{white-space:normal}
     gh.className = "btn"; gh.textContent = "GoldHEN";
     gh.onclick = function () { location.href = "loader.html"; };
     var hen = document.createElement("button");
-    hen.className = "btn ghost"; hen.textContent = "HEN";
-    hen.onclick = function () { location.href = "loader.html?view=log"; };
+    hen.className = "btn ghost"; hen.textContent = "Not available for now";
+    hen.disabled = true;
     box.appendChild(gh); box.appendChild(hen);
     if ($("picker")) $("picker").style.display = "block";
     gh.focus();
