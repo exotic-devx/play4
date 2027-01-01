@@ -36,6 +36,8 @@ body{overflow:hidden}
 @keyframes chase{0%{opacity:1}25%{opacity:.15}100%{opacity:.15}}
 #msg{font-size:34px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-align:center;text-shadow:0 0 14px rgba(168,85,247,.7)}
 body.fail #msg{animation:glitch 2.4s steps(1,end) infinite}
+#restart{display:none;font-size:26px;letter-spacing:.2em;text-transform:uppercase;color:#d8b4fe;text-align:center;text-shadow:0 0 12px rgba(168,85,247,.8)}
+body.fail #restart{display:block}
 #success{display:none;flex-direction:column;align-items:center;gap:30px;text-align:center}
 #success-glow{filter:drop-shadow(0 0 16px rgba(168,85,247,.6))}
 #success-check{width:140px;height:140px;background:#a855f7;display:flex;align-items:center;justify-content:center;
@@ -62,7 +64,8 @@ body.log #brand{bottom:12px}
 <body>
 <div id="stage">
   <div id="spin"><i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.10s"></i><i style="animation-delay:-0.20s"></i><i style="animation-delay:-0.30s"></i><i style="animation-delay:-0.40s"></i><i style="animation-delay:-1.50s"></i><i class="off"></i><i class="off"></i><i class="off"></i><i style="animation-delay:-0.50s"></i><i style="animation-delay:-1.40s"></i><i class="off"></i><i class="off"></i><i class="off"></i><i style="animation-delay:-0.60s"></i><i style="animation-delay:-1.30s"></i><i class="off"></i><i class="off"></i><i class="off"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-1.20s"></i><i style="animation-delay:-1.10s"></i><i style="animation-delay:-1.00s"></i><i style="animation-delay:-0.90s"></i><i style="animation-delay:-0.80s"></i></div>
-  <div id="msg" data-i18n="restart_console">Restart your console</div>
+  <div id="msg" data-i18n="loading">Loading jailbreak...</div>
+  <div id="restart" data-i18n="restart_console">Restart your console</div>
   <div id="success">
     <div id="success-glow"><div id="success-check"><div class="pixtick" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
     <div id="success-label" data-i18n="jb_success">Jailbreak Successful</div>
