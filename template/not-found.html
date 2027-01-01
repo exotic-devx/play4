@@ -3,31 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>exotic-devx</title>
+<title>404 - exotic-devx preview</title>
 <style>
 @font-face{font-family:"PixelLetters";src:url("../fonts/Pixellettersfull-BnJ5.ttf") format("truetype");font-display:swap}
 @font-face{font-family:"OGYIGO";src:url("../fonts/OGYIGO.ttf") format("truetype");font-display:swap}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#000;color:#f5f5f7;font-family:"PixelLetters",sans-serif}
+body{overflow:hidden}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;
   background-image:linear-gradient(rgba(168,85,247,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,.07) 1px,transparent 1px);
   background-size:24px 24px}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px)}
-.hand{font-family:"OGYIGO",cursive;font-weight:normal}
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
 @keyframes blink{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
 @keyframes sheen{from{background-position:120% 0}to{background-position:-120% 0}}
 @keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.35}95%{opacity:1}97%{opacity:.5}}
 @keyframes tileIn{0%{opacity:0;transform:translate(0,24px)}100%{opacity:1;transform:none}}
 @keyframes popIn{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
 @keyframes fadeUp{0%{opacity:0;transform:translate(0,12px)}100%{opacity:1;transform:none}}
+@keyframes float{0%{transform:translate(0,0)}50%{transform:translate(0,-6px)}100%{transform:translate(0,0)}}
 @keyframes glitch{0%,86%,100%{transform:none;text-shadow:4px 0 0 #a855f7,-4px 0 0 #3b0764}
   88%{transform:translate(-6px,0);text-shadow:-6px 0 0 #a855f7,6px 0 0 #3b0764}
   90%{transform:translate(4px,2px);text-shadow:6px 0 0 #a855f7,-4px 0 0 #3b0764}
   92%{transform:none;text-shadow:4px 0 0 #a855f7,-4px 0 0 #3b0764}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-.btn{position:relative;font-family:"PixelLetters",sans-serif;font-size:26px;letter-spacing:.14em;text-transform:uppercase;
-  padding:18px 22px;min-width:220px;margin:0;border:0;border-radius:0;cursor:pointer;color:#000;background:#fff;
+.btn{position:relative;font-family:"PixelLetters",sans-serif;font-size:24px;letter-spacing:.14em;text-transform:uppercase;
+  padding:16px 22px;min-width:240px;margin:0;border:0;border-radius:0;cursor:pointer;color:#000;background:#fff;
   box-shadow:0 0 0 0 #a855f7;text-decoration:none;text-align:center;transition:transform .12s steps(2,end),box-shadow .12s steps(2,end)}
 .btn:hover:not(:disabled){transform:translate(-4px,-4px);box-shadow:6px 6px 0 #a855f7}
 .btn:focus{outline:none;transform:translate(-4px,-4px);box-shadow:6px 6px 0 #a855f7,0 0 28px rgba(168,85,247,.7)}
@@ -36,50 +37,68 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
 .btn.ghost:focus,.btn.ghost:hover:not(:disabled){box-shadow:inset 0 0 0 3px #a855f7,6px 6px 0 #a855f7,0 0 28px rgba(168,85,247,.7)}
 .btn:disabled{opacity:.35;cursor:default;transform:none;box-shadow:none}
 
-body{overflow:hidden}
 #stage{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
-.card{width:min(90vw,700px);padding:40px 36px 34px;background:#0b0b0e;text-align:center;
+.card{width:min(90vw,720px);padding:34px 36px 30px;background:#0b0b0e;text-align:center;
   box-shadow:0 0 0 3px #000,0 0 0 6px #a855f7,0 0 46px rgba(168,85,247,.4);animation:popIn .45s steps(5,end) both}
-.err{font-size:160px;line-height:1;color:#fff;animation:glitch 2.4s steps(1,end) infinite}
-.rule{height:6px;margin:18px auto 22px;width:100%;background:#a855f7;box-shadow:0 0 16px rgba(168,85,247,.7)}
+.sprite{display:grid;grid-template-columns:repeat(7,10px);grid-template-rows:repeat(8,10px);gap:3px;margin:0 auto 18px;width:max-content;animation:float 2s steps(2,end) infinite}
+.sprite i{background:transparent}
+.sprite i.on{background:#a855f7;box-shadow:0 0 8px rgba(168,85,247,.7)}
+.err{font-size:150px;line-height:1;color:#fff;animation:glitch 2.4s steps(1,end) infinite}
+.rule{height:6px;margin:18px auto 20px;width:100%;background:#a855f7;box-shadow:0 0 16px rgba(168,85,247,.7)}
 .msg{font-size:30px;letter-spacing:.2em;text-transform:uppercase;color:#fff}
 .subtext{margin-top:14px;font-size:20px;letter-spacing:.06em;color:#8e8a99}
 .subtext #t{color:#e9d5ff}
-.track{height:14px;margin:26px 0 0;background:#000;box-shadow:inset 0 0 0 3px #1c1c24;overflow:hidden}
-.track span{display:block;height:100%;background:#a855f7;box-shadow:0 0 12px rgba(168,85,247,.8);transform-origin:left center;
-  animation:drain 5s steps(25,end) forwards}
+.subtext #paused{color:#d8b4fe;margin-left:10px}
+.track{height:14px;margin:24px 0 0;background:#000;box-shadow:inset 0 0 0 3px #1c1c24;overflow:hidden}
+.track span{display:block;height:100%;background:#a855f7;box-shadow:0 0 12px rgba(168,85,247,.8);transform-origin:left center;animation:drain 5s steps(25,end) forwards}
+.track span.paused{animation-play-state:paused}
 @keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.actions{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.wordmark{margin-top:30px;font-family:"OGYIGO",cursive;font-size:36px;color:#fff;text-shadow:0 0 6px #a855f7,0 0 20px rgba(168,85,247,.85)}
+.actions{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.wordmark{margin-top:26px;font-family:"OGYIGO",cursive;font-size:36px;color:#fff;text-shadow:0 0 6px #a855f7,0 0 20px rgba(168,85,247,.85)}
+.keys{margin-top:18px;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#5b5868}
+
 </style>
 </head>
 <body>
 <div id="stage">
   <div class="card">
+    <div class="sprite" aria-hidden="true"><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div>
     <div class="err">404</div>
     <div class="rule"></div>
     <div class="msg">Page not found</div>
-    <div class="subtext">Redirecting home in <span id="t">5</span> seconds</div>
-    <div class="track"><span></span></div>
+    <div class="subtext">Redirecting home in <span id="t">5</span> seconds<span id="paused"></span></div>
+    <div class="track"><span id="bar"></span></div>
     <div class="actions">
-      <button class="btn ghost" type="button" onclick="history.back()">Go back</button>
+      <button class="btn ghost" id="back" type="button">Go back</button>
       <a class="btn" id="home" href="home.html">Home</a>
     </div>
     <div class="wordmark">exotic-devx</div>
+    <div class="keys">Enter: home - Backspace: back - Space: pause</div>
   </div>
 </div>
 <script>
-
-/* PREVIEW ONLY: countdown back to the home preview. */
 (function () {
-  var n = 5, t = document.getElementById("t");
+  var n = 5, paused = false;
+  var t = document.getElementById("t"), bar = document.getElementById("bar"), ps = document.getElementById("paused");
+  var back = document.getElementById("back");
+  function setPaused(p) {
+    paused = p;
+    bar.className = p ? "paused" : "";
+    ps.textContent = p ? "(paused)" : "";
+  }
   var iv = setInterval(function () {
+    if (paused) return;
     n--;
-    if (t) t.textContent = n;
+    t.textContent = n;
     if (n <= 0) { clearInterval(iv); location.replace("home.html"); }
   }, 1000);
+  back.onclick = function () { history.back(); };
+  document.addEventListener("keydown", function (e) {
+    if (e.key === " ") { setPaused(!paused); e.preventDefault(); }
+    else if (e.key === "Enter") { location.href = "home.html"; }
+    else if (e.key === "Backspace") { history.back(); }
+  });
 })();
-
 </script>
 </body>
 </html>

@@ -3,40 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>exotic-devx</title>
+<title>exotic-devx - loader preview</title>
 <style>
 @font-face{font-family:"PixelLetters";src:url("../fonts/Pixellettersfull-BnJ5.ttf") format("truetype");font-display:swap}
 @font-face{font-family:"OGYIGO";src:url("../fonts/OGYIGO.ttf") format("truetype");font-display:swap}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#000;color:#f5f5f7;font-family:"PixelLetters",sans-serif}
+body{overflow:hidden}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;
   background-image:linear-gradient(rgba(168,85,247,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,.07) 1px,transparent 1px);
   background-size:24px 24px}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px)}
-.hand{font-family:"OGYIGO",cursive;font-weight:normal}
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
 @keyframes blink{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
 @keyframes sheen{from{background-position:120% 0}to{background-position:-120% 0}}
 @keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.35}95%{opacity:1}97%{opacity:.5}}
 @keyframes tileIn{0%{opacity:0;transform:translate(0,24px)}100%{opacity:1;transform:none}}
 @keyframes popIn{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
 @keyframes fadeUp{0%{opacity:0;transform:translate(0,12px)}100%{opacity:1;transform:none}}
+@keyframes float{0%{transform:translate(0,0)}50%{transform:translate(0,-6px)}100%{transform:translate(0,0)}}
 @keyframes glitch{0%,86%,100%{transform:none;text-shadow:4px 0 0 #a855f7,-4px 0 0 #3b0764}
   88%{transform:translate(-6px,0);text-shadow:-6px 0 0 #a855f7,6px 0 0 #3b0764}
   90%{transform:translate(4px,2px);text-shadow:6px 0 0 #a855f7,-4px 0 0 #3b0764}
   92%{transform:none;text-shadow:4px 0 0 #a855f7,-4px 0 0 #3b0764}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.btn{position:relative;font-family:"PixelLetters",sans-serif;font-size:24px;letter-spacing:.14em;text-transform:uppercase;
+  padding:16px 22px;min-width:240px;margin:0;border:0;border-radius:0;cursor:pointer;color:#000;background:#fff;
+  box-shadow:0 0 0 0 #a855f7;text-decoration:none;text-align:center;transition:transform .12s steps(2,end),box-shadow .12s steps(2,end)}
+.btn:hover:not(:disabled){transform:translate(-4px,-4px);box-shadow:6px 6px 0 #a855f7}
+.btn:focus{outline:none;transform:translate(-4px,-4px);box-shadow:6px 6px 0 #a855f7,0 0 28px rgba(168,85,247,.7)}
+.btn:active:not(:disabled){transform:translate(0,0);box-shadow:0 0 0 0 #a855f7}
+.btn.ghost{background:#0b0b0e;color:#fff;box-shadow:inset 0 0 0 3px #a855f7}
+.btn.ghost:focus,.btn.ghost:hover:not(:disabled){box-shadow:inset 0 0 0 3px #a855f7,6px 6px 0 #a855f7,0 0 28px rgba(168,85,247,.7)}
+.btn:disabled{opacity:.35;cursor:default;transform:none;box-shadow:none}
 
-body{overflow:hidden}
-#stage{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:0 24px}
-#spin{display:grid;grid-template-columns:repeat(5,14px);grid-template-rows:repeat(5,14px);gap:6px;
-  filter:drop-shadow(0 0 10px rgba(168,85,247,.7))}
+#stage{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:0 24px}
+#run{display:flex;flex-direction:column;align-items:center;gap:26px}
+#spin{display:grid;grid-template-columns:repeat(5,14px);grid-template-rows:repeat(5,14px);gap:6px;filter:drop-shadow(0 0 10px rgba(168,85,247,.7))}
 #spin i{display:block;background:#fff;animation:chase 1.6s steps(4,end) infinite}
 #spin i.off{background:transparent;animation:none}
 @keyframes chase{0%{opacity:1}25%{opacity:.15}100%{opacity:.15}}
-#msg{font-size:34px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-align:center;text-shadow:0 0 14px rgba(168,85,247,.7)}
-body.fail #msg{animation:glitch 2.4s steps(1,end) infinite}
-#restart{display:none;font-size:26px;letter-spacing:.2em;text-transform:uppercase;color:#d8b4fe;text-align:center;text-shadow:0 0 12px rgba(168,85,247,.8)}
+#loading{font-size:32px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-align:center;text-shadow:0 0 14px rgba(168,85,247,.7)}
+#stages{list-style:none;margin:0;padding:0;display:grid;gap:14px;min-width:420px}
+#stages li{display:flex;align-items:center;gap:16px;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:#5b5868}
+#stages i{width:16px;height:16px;background:#1c1c24}
+#stages li.on{color:#fff}
+#stages li.on i{background:#a855f7;animation:blink .8s steps(1,end) infinite}
+#stages li.ok{color:#e9d5ff}
+#stages li.ok i{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.5)}
+#msg{display:none;font-size:30px;letter-spacing:.18em;text-transform:uppercase;color:#fff;text-align:center;text-shadow:0 0 14px rgba(168,85,247,.7)}
+body.fail #msg{display:block;animation:glitch 2.4s steps(1,end) infinite}
+#restart{display:none;font-size:24px;letter-spacing:.2em;text-transform:uppercase;color:#d8b4fe;text-align:center;text-shadow:0 0 12px rgba(168,85,247,.8)}
 body.fail #restart{display:block}
 #success{display:none;flex-direction:column;align-items:center;gap:30px;text-align:center}
 #success-glow{filter:drop-shadow(0 0 16px rgba(168,85,247,.6))}
@@ -47,83 +64,116 @@ body.fail #restart{display:block}
 .pixtick i{display:block;background:transparent}
 .pixtick i.on{background:#fff;box-shadow:0 0 6px rgba(255,255,255,.55)}
 #success-label{font-size:40px;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 0 14px rgba(168,85,247,.7);animation:fadeUp .4s steps(4,end) both}
-#wrap{display:none;width:min(88vw,820px)}
-#state{background:#a855f7;color:#fff;font-size:22px;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px}
+#wrap{display:none;width:min(88vw,860px)}
+#bar{display:flex;justify-content:space-between;align-items:center;background:#a855f7;padding:8px 10px 8px 16px}
+#state{color:#fff;font-size:22px;letter-spacing:.14em;text-transform:uppercase}
+#copy{min-width:0;padding:8px 14px;font-size:18px}
 #out{font-family:Menlo,Consolas,"Courier New",monospace;font-size:16px;line-height:1.7;color:#e9d5ff;background:#0b0b0e;
-  border:3px solid #a855f7;padding:18px;white-space:pre-wrap;min-height:300px;box-shadow:0 0 30px rgba(168,85,247,.35)}
+  border:3px solid #a855f7;padding:18px;white-space:pre-wrap;min-height:320px;box-shadow:0 0 30px rgba(168,85,247,.35)}
 #out::after{content:"";display:inline-block;width:10px;height:18px;margin-left:4px;vertical-align:-3px;background:#fff;animation:blink 1s steps(1,end) infinite}
 #brand{position:fixed;left:0;right:0;bottom:26px;z-index:2;text-align:center;font-size:30px;color:#fff;
   text-shadow:0 0 6px #a855f7,0 0 20px rgba(168,85,247,.85);animation:flick 5s steps(1,end) infinite}
 #brand .hand{font-size:34px}
-body.done #spin,body.done #msg,body.log #spin,body.log #msg,body.log #success,body.fail #spin,body.fail #success{display:none}
+#tag{position:fixed;left:24px;top:20px;z-index:2;font-size:16px;letter-spacing:.3em;color:#5b5868}
+#keys{position:fixed;left:0;right:0;bottom:80px;z-index:2;text-align:center;font-size:15px;letter-spacing:.16em;color:#5b5868;text-transform:uppercase}
+body.done #run,body.log #run,body.fail #run{display:none}
 body.done #success{display:flex}
 body.log #wrap{display:block}
+body.fail #restart{display:block}
+body.log #msg,body.done #msg,body.done #restart,body.log #restart,body.log #success,body.done #wrap{display:none!important}
 body.log #brand{bottom:12px}
+body.log #keys{bottom:52px}
+
 </style>
 </head>
 <body>
+<div id="tag">PREVIEW</div>
 <div id="stage">
-  <div id="spin"><i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.10s"></i><i style="animation-delay:-0.20s"></i><i style="animation-delay:-0.30s"></i><i style="animation-delay:-0.40s"></i><i style="animation-delay:-1.50s"></i><i class="off"></i><i class="off"></i><i class="off"></i><i style="animation-delay:-0.50s"></i><i style="animation-delay:-1.40s"></i><i class="off"></i><i class="off"></i><i class="off"></i><i style="animation-delay:-0.60s"></i><i style="animation-delay:-1.30s"></i><i class="off"></i><i class="off"></i><i class="off"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-1.20s"></i><i style="animation-delay:-1.10s"></i><i style="animation-delay:-1.00s"></i><i style="animation-delay:-0.90s"></i><i style="animation-delay:-0.80s"></i></div>
-  <div id="msg" data-i18n="loading">Loading jailbreak...</div>
-  <div id="restart" data-i18n="restart_console">Restart your console</div>
+  <div id="run">
+    <div id="spin"><i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.10s"></i><i style="animation-delay:-0.20s"></i><i style="animation-delay:-0.30s"></i><i style="animation-delay:-0.40s"></i><i style="animation-delay:-1.50s"></i><i class="off"></i><i class="off"></i><i class="off"></i><i style="animation-delay:-0.50s"></i><i style="animation-delay:-1.40s"></i><i class="off"></i><i class="off"></i><i class="off"></i><i style="animation-delay:-0.60s"></i><i style="animation-delay:-1.30s"></i><i class="off"></i><i class="off"></i><i class="off"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-1.20s"></i><i style="animation-delay:-1.10s"></i><i style="animation-delay:-1.00s"></i><i style="animation-delay:-0.90s"></i><i style="animation-delay:-0.80s"></i></div>
+    <div id="loading">Loading jailbreak...</div>
+    <ol id="stages">
+      <li data-i="0"><i></i><span>Checking firmware</span></li>
+      <li data-i="1"><i></i><span>Kernel read/write</span></li>
+      <li data-i="2"><i></i><span>Loading goldhen.bin</span></li>
+      <li data-i="3"><i></i><span>Starting payload</span></li>
+    </ol>
+  </div>
+  <div id="msg"></div>
+  <div id="restart">Restart your console</div>
   <div id="success">
     <div id="success-glow"><div id="success-check"><div class="pixtick" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
-    <div id="success-label" data-i18n="jb_success">Jailbreak Successful</div>
+    <div id="success-label">Jailbreak Successful</div>
   </div>
-  <div id="wrap"><div id="state"></div><div id="out"></div></div>
+  <div id="wrap">
+    <div id="bar"><span id="state">GoldHEN - log</span><button class="btn ghost" id="copy" type="button">Copy log</button></div>
+    <div id="out"></div>
+  </div>
 </div>
+<div id="keys">Backspace: home - Enter on Copy: copy log</div>
 <div id="brand"><span class="hand">exotic-devx</span> | 9.XX - 14.05</div>
 <script>
-/* exotic-devx | English-only UI strings (always English, regardless of browser locale). */
-(function(w){
-  var S={fw:"Firmware",support:"Support",status:"Status",cache:"Cache",language:"Language",
-    detecting:"detecting...",detecting_fw:"detecting firmware...",not_ps4:"Not a PS4",
-    supported:"Supported",not_supported:"Not supported",
-    cache_cached:"cached -- offline ready",
-    cache_unavailable:"cache unavailable -- reconnect and reload",
-    cache_updated:"update downloaded",cache_downloading:"caching for offline...",
-    cache_progress:"caching {n}%",cache_checking:"checking cache...",
-    cache_unsupported:"offline caching not supported",
-    update_ready:"Update Ready",cache_updated_title:"Cache Updated",
-    reload_page:"Reload Page",unsupported_fw:"Unsupported firmware",
-    unsupported_title:"Unsupported ({fw})",run_anyway:"Run Anyway",ready:"Ready",
-    choose_payload:"Choose Payload (Press X)",goldhen:"GoldHEN",hen:"HEN",
-    loading:"Loading jailbreak...",restart_console:"Restart your console",
-    jb_success:"Jailbreak Successful",
-    jb_failed:"Jailbreak failed -- restart your console and try again",
-    loader_error:"Loader files unavailable. Reconnect Wi-Fi and reload index.html to refresh the cache."};
-  function t(k,v){var s=S[k]!=null?S[k]:k;if(v){for(var p in v)if(Object.prototype.hasOwnProperty.call(v,p))s=s.replace("{"+p+"}",v[p]);}return s;}
-  function apply(){var e=document.querySelectorAll("[data-i18n]"),i;for(i=0;i<e.length;i++){var k=e[i].getAttribute("data-i18n");if(S[k]!=null)e[i].textContent=S[k];}
-    e=document.querySelectorAll("[data-i18n-title]");for(i=0;i<e.length;i++){var tk=e[i].getAttribute("data-i18n-title");if(S[tk]!=null)e[i].title=S[tk];}
-    document.documentElement.lang="en";document.documentElement.dir="ltr";}
-  w.grLangs={en:S};w.grLang="en";w.grT=t;w.grApply=apply;
-  w.grSetLang=function(){};w.grFillLangSelect=function(){};w.grIsRtl=function(){return false;};
-})(window);
-</script>
-<script>
-
-/* PREVIEW ONLY: no loader or payload runs here. ?view=done|fail|log shows that state. */
 (function () {
-  if (typeof grApply === "function") grApply();
   function $(id) { return document.getElementById(id); }
-  var v = (location.search.match(/view=(\w+)/) || [])[1];
-  if (v === "log") {
-    $("state").textContent = "GoldHEN - preview log";
-    $("out").textContent = "[jb] stage 1 ok: firmware 14.05\n[jb] stage 2 ok: kernel r/w\n[jb] loading goldhen.bin ...\n[jb] goldhen 2.4b19.2 started";
-    document.body.className = "log";
-  } else if (v === "fail") {
-    $("msg").textContent = "Loader files unavailable (preview)";
-    document.body.className = "fail";
-  } else if (v === "done") {
-    document.body.className = "done";
-  } else {
-    setTimeout(function () { document.body.className = "done"; }, 2600);
-  }
-  /* click or key anywhere returns to the home preview */
-  document.onclick = function () { location.href = "home.html"; };
-  document.onkeydown = function () { location.href = "home.html"; };
-})();
+  var view = (location.search.match(/view=(\w+)/) || [])[1];
+  var lines = [
+    "[jb] stage 1 ok: firmware 14.05",
+    "[jb] stage 2 ok: kernel r/w",
+    "[jb] loading goldhen.bin ...",
+    "[jb] goldhen 2.4b19.2 started"
+  ];
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
 
+  function typeLog() {
+    document.body.className = "log";
+    $("state").textContent = "GoldHEN - preview log";
+    var out = $("out"), i = 0;
+    function next() {
+      if (i >= lines.length) return;
+      out.textContent += (i ? "\n" : "") + lines[i];
+      i++;
+      later(next, 420);
+    }
+    next();
+  }
+
+  function runStages() {
+    var items = document.querySelectorAll("#stages li");
+    var step = 0;
+    function tick() {
+      if (step > 0) items[step - 1].className = "ok";
+      if (step < items.length) {
+        items[step].className = "on";
+        step++;
+        later(tick, 800);
+      } else {
+        later(function () { document.body.className = "done"; }, 500);
+      }
+    }
+    tick();
+  }
+
+  if (view === "log") typeLog();
+  else if (view === "fail") {
+    document.body.className = "fail";
+    $("msg").textContent = "Loader files unavailable (preview)";
+  }
+  else if (view === "done") document.body.className = "done";
+  else runStages();
+
+  var copy = $("copy");
+  copy.onclick = function () {
+    var text = $("out").textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { copy.textContent = "Copied"; }, function () { copy.textContent = "Copy failed"; });
+    } else { copy.textContent = "Copy failed"; }
+  };
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Backspace" || e.key === "Escape") { location.href = "home.html"; }
+  });
+})();
 </script>
 </body>
 </html>
