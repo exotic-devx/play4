@@ -54,17 +54,14 @@ body{
 }
 
 /* status tiles: two per line, label over value */
+.pair{font-size:0;letter-spacing:0;word-spacing:0;margin:0 0 10px}
 .row{
-  display:block;float:left;width:48%;margin:0 4% 10px 0;
+  display:inline-block;vertical-align:top;width:48%;margin:0;
   padding:12px 14px 13px;min-height:62px;
   background:#131317;border:1px solid rgba(255,255,255,.05);border-radius:18px;
   -webkit-animation:rowIn .4s ease-out both;animation:rowIn .4s ease-out both;
 }
-.row:nth-of-type(2n+1){margin-right:0}
-.row:nth-of-type(2){-webkit-animation-delay:.06s;animation-delay:.06s}
-.row:nth-of-type(3){-webkit-animation-delay:.12s;animation-delay:.12s}
-.row:nth-of-type(4){-webkit-animation-delay:.18s;animation-delay:.18s}
-.row:nth-of-type(5){-webkit-animation-delay:.24s;animation-delay:.24s}
+.row:first-child{margin-right:4%}
 .lbl{
   display:block;color:#8e8a99;font-size:10px;font-weight:600;
   letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;margin-bottom:6px;
@@ -163,10 +160,8 @@ html[dir="rtl"] .lbl{white-space:normal}
 <body>
 <div id="w">
   <div class="brand"><span class="hand">exotic-devx</span>&nbsp;| 9.XX - 14.05</div>
-  <div class="row"><span class="lbl" data-i18n="fw">Firmware</span><span class="val" id="v-fw">detecting...</span></div>
-  <div class="row"><span class="lbl" data-i18n="support">Support</span><span class="val" id="v-sup">&mdash;</span></div>
-  <div class="row"><span class="lbl" data-i18n="status">Status</span><span class="val" id="v-st">detecting firmware...</span></div>
-  <div class="row"><span class="lbl" data-i18n="cache">Cache</span><span class="val" id="v-cache">&mdash;</span></div>
+  <div class="pair"><div class="row"><span class="lbl" data-i18n="fw">Firmware</span><span class="val" id="v-fw">detecting...</span></div><div class="row"><span class="lbl" data-i18n="support">Support</span><span class="val" id="v-sup">&mdash;</span></div></div>
+  <div class="pair"><div class="row"><span class="lbl" data-i18n="status">Status</span><span class="val" id="v-st">detecting firmware...</span></div><div class="row"><span class="lbl" data-i18n="cache">Cache</span><span class="val" id="v-cache">&mdash;</span></div></div>
   <hr>
   <div id="note"></div>
   <div id="picker">
