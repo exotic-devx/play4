@@ -33,6 +33,7 @@ body{
   box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 40px rgba(168,85,247,.12);
   -webkit-animation:cardIn .5s ease-out both;animation:cardIn .5s ease-out both;
 }
+#w:after{content:"";display:block;clear:both}
 
 /* top bar inside the card */
 .brand{
@@ -86,7 +87,7 @@ hr{
 .dim{color:#6f6b7a}
 
 /* picker: big square-ish buttons */
-#picker{display:none;-webkit-animation:rowIn .4s ease-out both;animation:rowIn .4s ease-out both}
+#picker{display:none;clear:both;margin-top:16px;-webkit-animation:rowIn .4s ease-out both;animation:rowIn .4s ease-out both}
 .ptitle{
   font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
   color:#8e8a99;margin-bottom:12px;text-align:left;
@@ -161,17 +162,17 @@ html[dir="rtl"] .lbl{white-space:normal}
 </head>
 <body>
 <div id="w">
-  <div id="picker">
-    <div class="ptitle" id="picker-title">Ready</div>
-    <div class="btns" id="btn-container"></div>
-  </div>
+  <div class="brand"><span class="hand">exotic-devx</span>&nbsp;| 9.XX - 14.05</div>
   <div class="row"><span class="lbl" data-i18n="fw">Firmware</span><span class="val" id="v-fw">detecting...</span></div>
   <div class="row"><span class="lbl" data-i18n="support">Support</span><span class="val" id="v-sup">&mdash;</span></div>
   <div class="row"><span class="lbl" data-i18n="status">Status</span><span class="val" id="v-st">detecting firmware...</span></div>
   <div class="row"><span class="lbl" data-i18n="cache">Cache</span><span class="val" id="v-cache">&mdash;</span></div>
   <hr>
   <div id="note"></div>
-  <div class="brand"><span class="hand">exotic-devx</span>&nbsp;| 9.XX - 14.05</div>
+  <div id="picker">
+    <div class="ptitle" id="picker-title">Ready</div>
+    <div class="btns" id="btn-container"></div>
+  </div>
 </div>
 <div id="tip"><span class="tip-text">note: delete cookies and data web for working :)</span></div>
 
