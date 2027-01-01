@@ -5,10 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>exotic-devx</title>
     <style>
+@font-face{font-family:"PixelLetters";src:url("../fonts/Pixellettersfull-BnJ5.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"OGYIGO";src:url("../fonts/OGYIGO.ttf") format("truetype");font-display:swap}
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { min-height: 100%; background: #050507; color: #f5f5f7;
   background-image: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(168,85,247,.18), rgba(0,0,0,0) 72%);
-  font: 14px/1.5 "census-variable", sans-serif;
+  font: 14px/1.5 "PixelLetters", sans-serif;
   font-variation-settings: 'CAPH' 100;
   -webkit-font-smoothing: antialiased; }
 
@@ -22,6 +25,7 @@ html, body { min-height: 100%; background: #050507; color: #f5f5f7;
   background: #0b0b0e; border: 1px solid rgba(255,255,255,.07); border-radius: 999px;
   font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #fff;
 }
+.hand { font-family: "OGYIGO", cursive; text-transform: none; letter-spacing: 0; font-size: 20px; }
 #brand::before { content: ""; width: 7px; height: 7px; border-radius: 50%;
   background: #a855f7; box-shadow: 0 0 9px rgba(168,85,247,.9); }
 
@@ -136,7 +140,7 @@ code  { color: #fff; background: #1a1a20; border-radius: 6px; padding: 2px 6px; 
     </div>
 
     <div id="wrap"><div id="state"></div><div id="out"></div></div>
-    <div id="brand">exotic-devx | 9.XX - 14.05</div>
+    <div id="brand"><span class="hand">exotic-devx</span> | 9.XX - 14.05</div>
 
     <script>
 /* exotic-devx | English-only UI strings (always English, regardless of browser locale). */
