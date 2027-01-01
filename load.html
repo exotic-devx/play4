@@ -57,15 +57,16 @@ html, body { min-height: 100%; background: #050507; color: #f5f5f7;
   text-align: center; padding: 0 24px; width: 100%;
 }
 #success-check {
-  width: 84px; height: 84px; border-radius: 26px;
+  width: 120px; height: 120px;
   background: #a855f7;
-  box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 0 34px rgba(168,85,247,.5);
+  clip-path: polygon(24px 0px,96px 0px,96px 8px,104px 8px,104px 16px,112px 16px,112px 24px,120px 24px,120px 96px,112px 96px,112px 104px,104px 104px,104px 112px,96px 112px,96px 120px,24px 120px,24px 112px,16px 112px,16px 104px,8px 104px,8px 96px,0px 96px,0px 24px,8px 24px,8px 16px,16px 16px,16px 8px,24px 8px);
   display: flex; align-items: center; justify-content: center;
   -webkit-animation: popIn .4s cubic-bezier(.2,.9,.3,1.2) both;
   animation: popIn .4s cubic-bezier(.2,.9,.3,1.2) both;
 }
+#success-glow { filter: drop-shadow(0 0 14px rgba(168,85,247,.6)); }
 #success-check .pixtick {
-  display: grid; grid-template-columns: repeat(9, 7px); grid-template-rows: repeat(7, 7px); gap: 2px;
+  display: grid; grid-template-columns: repeat(9, 9px); grid-template-rows: repeat(7, 9px); gap: 3px;
 }
 #success-check .pixtick i { display: block; background: transparent; }
 #success-check .pixtick i.on { background: #fff; box-shadow: 0 0 6px rgba(255,255,255,.55); }
@@ -125,9 +126,7 @@ code  { color: #fff; background: #1a1a20; border-radius: 6px; padding: 2px 6px; 
     <div id="msg" data-i18n="restart_console">Restart your console</div>
 
     <div id="success">
-      <div id="success-check">
-        <div class="pixtick" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
+      <div id="success-glow"><div id="success-check"><div class="pixtick" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
       <div id="success-label" data-i18n="jb_success">Jailbreak Successful</div>
     </div>
 
