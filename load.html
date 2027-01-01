@@ -61,6 +61,9 @@ body.log #wrap{display:block}
 body.log #brand{bottom:12px}
 #loading{font-size:34px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-align:center;text-shadow:0 0 14px rgba(168,85,247,.7)}
 #msg:empty{display:none}
+#facts{display:flex;gap:40px;justify-content:center;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:#8e8a99}
+#facts b{font-weight:normal;color:#e9d5ff}
+body.done #facts,body.fail #facts,body.log #facts{display:none}
 body.done #loading,body.log #loading,body.fail #loading{display:none}
 </style>
   </head>
@@ -68,6 +71,7 @@ body.done #loading,body.log #loading,body.fail #loading{display:none}
 <div id="stage">
   <div id="spin"><i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.10s"></i><i style="animation-delay:-0.20s"></i><i style="animation-delay:-0.30s"></i><i style="animation-delay:-0.40s"></i><i style="animation-delay:-1.50s"></i><i class="off"></i><i class="off"></i><i class="off"></i><i style="animation-delay:-0.50s"></i><i style="animation-delay:-1.40s"></i><i class="off"></i><i class="off"></i><i class="off"></i><i style="animation-delay:-0.60s"></i><i style="animation-delay:-1.30s"></i><i class="off"></i><i class="off"></i><i class="off"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-1.20s"></i><i style="animation-delay:-1.10s"></i><i style="animation-delay:-1.00s"></i><i style="animation-delay:-0.90s"></i><i style="animation-delay:-0.80s"></i></div>
   <div id="loading">Loading jailbreak...</div>
+  <div id="facts"><span>Payload: <b id="payload">-</b></span><span>Elapsed: <b id="elapsed">00:00</b></span></div>
   <div id="msg"></div>
   <div id="restart" data-i18n="restart_console">Restart your console</div>
   <div id="success">
@@ -316,5 +320,21 @@ body.done #loading,body.log #loading,body.fail #loading{display:none}
         setTimeout(function () { settle(ac.status === ac.UPDATEREADY); }, 10000);
       })();
     </script>
-  </body>
+  <script>
+/* UI only: shows the payload named in the URL and the real elapsed time. Does not touch the jailbreak. */
+(function () {
+  var p = new URLSearchParams(location.search).get("payload");
+  document.getElementById("payload").textContent = p === "hen" ? "HEN" : (p === "goldhen" ? "GoldHEN" : "default");
+  var t0 = Date.now(), el = document.getElementById("elapsed");
+  function fmt(s) { return ("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + (s % 60)).slice(-2); }
+  function tick() {
+    var cls = document.body.className;
+    el.textContent = fmt(Math.floor((Date.now() - t0) / 1000));
+    if (cls === "done" || cls === "fail" || cls === "log") clearInterval(iv);
+  }
+  var iv = setInterval(tick, 1000);
+  tick();
+})();
+</script>
+</body>
 </html>
